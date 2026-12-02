@@ -1,8 +1,8 @@
 """
 Show where to tape the floor, drawn on the live camera view.
 
-    python tape_guide.py --source 0 --camera-height 1.98                 # keepy uppy
-    python tape_guide.py --source 0 --camera-height 1.98 --game soccer   # floor soccer
+    python tape_guide.py --source 0 --camera-height 1.98                 # Keepy Uppy
+    python tape_guide.py --source 0 --camera-height 1.98 --game soccer   # Floor Air Soccer
 
 For a ceiling camera looking straight down. The top of the picture is called
 the "back" and the bottom the "front"; no wall is needed.
@@ -14,22 +14,22 @@ like the build guide:
 Click them in that same order, 1 to 4, in floor_setup.py. The robots always
 stay inside the play area.
 
-Keepy uppy also shows:
+Keepy Uppy also shows:
   - (blue tape) Cozmo's and MiP's rest spots: where each robot waits, in the back corner
     of its half, inside the play area
   - the middle line: Cozmo plays the left half, MiP the right half
-Floor soccer also shows:
+Floor Air Soccer also shows:
   - (pink tape) a goal at each end (tape the two posts of each), the centre
     line (a solid boundary: like air hockey, people and robots each stay on
     their own side and only the balloon crosses), and where the
     robots wait: on either side of the robots' goal, just in front of the goal
     line (Cozmo by the back post, MiP by the front post). These are different
-    from the keepy uppy rest spots.
+    from the Keepy Uppy rest spots.
 
 It starts with the biggest play area that fits in the picture. Resize it while
 you watch (10 cm steps):
     + / -   wider / narrower     ] / [   deeper / shallower
-    g       switch between keepy uppy and floor soccer
+    g       switch between Keepy Uppy and Floor Air Soccer
 
 Sizes are worked out from the camera height and a typical lens, so they're
 approximate. Tape where the markers show, then MEASURE the real distances and
@@ -50,11 +50,11 @@ import room as roomlib
 WINDOW = "Where to tape the floor"
 MARGIN = 0.06   # keep the crosses this fraction of the picture away from its edges
 # Drawn in the same colours as the tape (OpenCV colours are blue, green, red):
-#   purple = the 4 corner crosses (both games)   blue = keepy uppy   pink = floor soccer
+#   purple = the 4 corner crosses (both games)   blue = Keepy Uppy   pink = Floor Air Soccer
 # Don't tape with yellow or orange (the camera would mistake it for the yellow balloon),
 # or fluorescent green (too close to yellow).
 PURPLE, BLUE, PINK, GREY = (235, 60, 175), (255, 110, 30), (140, 70, 255), (200, 200, 200)
-TAPE_KEY = "Tape: PURPLE crosses (both games)  BLUE keepy uppy  PINK soccer"
+TAPE_KEY = "Tape: PURPLE crosses (both games)  BLUE Keepy Uppy  PINK soccer"
 GOAL_NET = 0.12   # m: hatched "net" drawn behind each goal line (outside the play area)
 POST_TICK = 0.12  # m: short tick into the pitch at each post
 
@@ -219,7 +219,7 @@ def main():
             draw_soccer(frame, P, width, depth, args.robots_defend)
         else:
             draw_keepy_up(frame, P, width, depth)
-        title = "Floor soccer" if game == "soccer" else "Keepy uppy"
+        title = "Floor Air Soccer" if game == "soccer" else "Keepy Uppy"
         text(frame, f"{title}  -  back (top of the picture)", w / 2 - 260, 34, GREY, 0.8)
         text(frame, TAPE_KEY, 12, h - 52, GREY, 0.7)
         if not inside:

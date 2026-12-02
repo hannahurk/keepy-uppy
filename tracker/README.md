@@ -1,10 +1,10 @@
-# Keepy Up robot tracker
+# Keepy Uppy robot tracker
 
 The webcam finds each robot's AprilTag and the balloon, then streams their
 positions over a WebSocket. Two games listen to that stream:
 
-- **Keepy uppy** (`chase.py`): Cozmo and MiP follow the floor spot under the balloon.
-- **Floor soccer** (`soccer.py`): people roll the balloon along the floor toward the
+- **Keepy Uppy** (`chase.py`): Cozmo and MiP follow the floor spot under the balloon.
+- **Floor Air Soccer** (`soccer.py`): people roll the balloon along the floor toward the
   robots' goal; goals are spotted and the score kept automatically.
 
 Both games use the same taped play area (the pink area in `tape_guide.py`), and the
@@ -13,7 +13,7 @@ robots always stay inside it.
 ## One-time setup
 
 ```bash
-cd keepy-up/tracker
+cd keepy-uppy/tracker
 source .venv/bin/activate        # already created; or: python3 -m venv .venv && pip install -r requirements.txt
 python make_tags.py              # makes tags.svg: Cozmo 4 cm, MiP 5 cm
 ```
@@ -78,8 +78,8 @@ in view, and press **F**. Its size is saved, so heights are right.
 ## Taping the floor
 
 ```bash
-python tape_guide.py --source 0 --camera-height 1.98                  # keepy uppy layout
-python tape_guide.py --source 0 --camera-height 1.98 --game soccer    # floor soccer layout (or press G)
+python tape_guide.py --source 0 --camera-height 1.98                  # Keepy Uppy layout
+python tape_guide.py --source 0 --camera-height 1.98 --game soccer    # Floor Air Soccer layout (or press G)
 ```
 
 It draws on the live camera view where to tape the 4 crosses (1 back-left, 2 back-right,
@@ -88,7 +88,7 @@ robots' rest spots (inside the play area, in the back corners) and, for soccer, 
 posts (72 cm goals at the left and right ends, as taped). One set of crosses works
 for both games. When you quit it prints exact measurements from cross 1.
 
-## Playing keepy uppy
+## Playing Keepy Uppy
 
 Terminal 1 starts the tracker:
 
@@ -107,7 +107,7 @@ python chase.py                   # Cozmo + MiP
 
 Ctrl+C in terminal 2 stops the robots.
 
-## Playing floor soccer
+## Playing Floor Air Soccer
 
 It plays like air hockey: 2 people against Cozmo and MiP, each team defending its own
 goal. People stay behind their own goal line, outside the arena, and reach in to push the
@@ -115,16 +115,16 @@ balloon with their hands and arms: they hit or tap it (harder than the robots pu
 centre line and go up to halfway into the people's half, but never into the half by the
 people's goal.
 
-**The easy way:** double-click **Keepy Up Soccer** on the Desktop. It runs
+**The easy way:** double-click **Floor Air Soccer** on the Desktop. It runs
 `play_soccer.py`, which asks which robots (a = both, c = Cozmo, m = MiP), shows a
 checklist, checks Cozmo's Wi-Fi, then starts the camera, the scoreboard and the robots
-(`chase.py --game soccer`, both at 0.20 m/s, Cozmo's top speed). With Cozmo playing, he
+(`chase.py --game soccer`, both at 0.24 m/s). With Cozmo playing, he
 starts on his charger and the robots wait until he's moved into the arena. Every game,
 first or new, begins with the start sequence: "Get ready..." on the scoreboard, then 1, 2, 3
 (a beep each) and START!; the robots and scoreboard wait until START!. Say "start" to start
 and "stop" to stop (offline, those two words only, nothing saved), or use the keys: p pause /
 carry on, n new game, q stop. Only one game window can be open at a time. Logs go to
-`keepy-up/logs/`. No internet needed. `--dry-run` tries it with no
+`keepy-uppy/logs/`. No internet needed. `--dry-run` tries it with no
 robots moving; `--no-voice` turns the microphone off.
 
 The robots: the arena is cut in two the long way. Cozmo has the back strip, MiP the
@@ -133,11 +133,11 @@ A robot pushes the balloon at the people's goal when it's in its strip and withi
 and never enters the other's strip. Both react quietly in their own voices to goals,
 "Out!", wins and a new game (`soccer.py` sends each moment to `chase.py` on this Mac).
 Cozmo's face, expressions, arm and quiet idle and "vroom" sounds also play. Sound effects
-play on the Mac's speakers (`keepy-up/sounds/`): the countdown, start, every goal, the win,
+play on the Mac's speakers (`keepy-uppy/sounds/`): the countdown, start, every goal, the win,
 a near miss at a goal, a robot's missed push, and stop.
 
 **By hand**, in separate terminals: terminal 1 runs the tracker as above, terminal 2 the referee and scoreboard,
-and terminal 3 the robots (`python chase.py --game soccer --max-speed 0.20 --max-turn 180`):
+and terminal 3 the robots (`python chase.py --game soccer --max-speed 0.24 --max-turn 216`):
 
 ```bash
 python soccer.py                          # robots defend the right goal, people the left
@@ -184,9 +184,9 @@ that steers a robot must flip its turn direction when that's true.
 
 - Children aren't tracked, so robots don't yet slow or stop near children. Keep a grown-up watching.
 - No-go zones and calm-spot resting aren't used yet. The waiting robot just stops where it is.
-- Keepy uppy doesn't yet have the voice commands, robot sounds or game screen that
-  floor soccer has.
-- Rest spots (keepy uppy) and the soccer spots either side of the robots' goal are marked on the floor,
+- Keepy Uppy doesn't yet have the voice commands, robot sounds or game screen that
+  Floor Air Soccer has.
+- Rest spots (Keepy Uppy) and the soccer spots either side of the robots' goal are marked on the floor,
   but robots don't drive to them yet.
 - With a low ceiling camera, a balloon in the air can hide a robot. The tracker keeps
   its last spot for 2 seconds and the robot holds still; after that it stops until

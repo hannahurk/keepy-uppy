@@ -1,5 +1,5 @@
 """
-Floor soccer for the robots: guard the goal, and clear the balloon when it
+Floor Air Soccer for the robots: guard the goal, and clear the balloon when it
 comes within their reach.
 
 Used by chase.py --game soccer. This file only works out WHERE each robot should

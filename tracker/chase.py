@@ -4,13 +4,13 @@ Chase the balloon: listens to tracker.py and drives the robots.
     python chase.py --dry-run            # no robots, just print what they'd do
     python chase.py                      # Cozmo and MiP
     python chase.py --only cozmo         # just one robot
-    python chase.py --game soccer --dry-run   # floor soccer: guard the goal (see guard.py)
+    python chase.py --game soccer --dry-run   # Floor Air Soccer: guard the goal (see guard.py)
 
 Cozmo plays the left half of the room and MiP the right half. Whichever
 robot's half the balloon is over moves to the floor spot under it. The
 other robot waits where it is.
 
-In floor soccer (--game soccer) the robots guard their goal instead. Their half
+In Floor Air Soccer (--game soccer) the robots guard their goal instead. Their half
 is cut in two the long way: Cozmo has the back strip and back half of the goal,
 MiP the front. When the balloon is within reach (up to halfway into the people's
 half) and in a robot's strip, that robot pushes it at the people's goal. Each
@@ -43,7 +43,7 @@ import room as roomlib
 from room import play_on_mac, wrap_degrees
 
 LOST_AFTER = 0.5     # seconds
-ARRIVED = 0.20       # metres: close enough to the balloon's spot (keepy uppy chasing)
+ARRIVED = 0.20       # metres: close enough to the balloon's spot (Keepy Uppy chasing)
 ARRIVED_GUARD = 0.06 # metres: close enough to a soccer guard / push target
 ARRIVED_BACK = 0.03  # metres: close enough when driving back inside the play area
 MIN_FORWARD = 0.03   # m/s: slowest forward speed asked for (MiP ignores anything under 0.02)

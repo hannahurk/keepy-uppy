@@ -1,4 +1,4 @@
-<title>Keepy Up in Motion</title>
+<title>Keepy Uppy in Motion</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,15 +62,35 @@ label.check { min-height: 44px; cursor: pointer; }
 .status b { color: var(--ink); font-weight: 700; }
 .note { font-size: 14px; color: var(--muted); max-width: 70ch; margin: 0; }
 label.check { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.tw { overflow-x: auto; }
+table.bp { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+table.bp th, table.bp td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+table.bp th { font-size: 14px; color: var(--muted); }
+table.bp tr:last-child td { border-bottom: 0; }
 </style>
 
 <div class="wrap">
   <header>
-    <h1>Keepy Up in Motion</h1>
-    <p class="lead">Two short animations of the finished game: one webcam on a stand, Cozmo and MiP roaming the room, and a projected line on the wall that follows the balloon. Sound plays only for a tap and for a landing.</p>
+    <h1>Keepy Uppy in Motion</h1>
+    <p class="lead">Two short animations of how Keepy Uppy is planned to look once it's finished: one webcam, Cozmo and MiP roaming the room, and a projected line on the wall that follows the balloon. Sound plays only for a tap and for a landing.</p>
     <p class="lead"><b>The robots follow the balloon.</b> Cozmo follows it in the left half of the room and MiP in the right, and when it lands the nearer robot nudges it back toward a child. The robots don't hit the balloon: the children keep it in the air.</p>
     <p class="lead"><b>Before playing, read the <a href="#safety">safety rules</a>.</b> The robots don't see people, so a grown-up always watches.</p>
   </header>
+
+  <section aria-labelledby="built">
+    <h2 id="built">What's built and what's planned</h2>
+    <div class="tw"><table class="bp">
+      <thead><tr><th>Part</th><th>Where it is (17 November 2026)</th></tr></thead>
+      <tbody>
+        <tr><td>Ceiling camera, taped arena and floor map</td><td><b>Built.</b> Re-checked on 17 November: the map lines up with the tape.</td></tr>
+        <tr><td>Balloon and robot tracking</td><td><b>Built.</b> On 17 November the tracker missed Cozmo and read the balloon's height too high, so both are being re-tested.</td></tr>
+        <tr><td><a href="/">Floor Air Soccer</a></td><td><b>Built.</b> Played with both real robots, with a game screen, voice "start" and "stop", and game sounds.</td></tr>
+        <tr><td>Keepy Uppy: robots following the balloon</td><td><b>Written, not yet tried</b> with the real robots.</td></tr>
+        <tr><td>Keepy Uppy: the tune, the wall drawing, turns and celebrations</td><td><b>Planned.</b> The animations on this page show the idea.</td></tr>
+        <tr><td>Robots noticing people</td><td><b>Not planned yet.</b> The robots don't see people, so a grown-up always watches.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
   <section aria-labelledby="s1">
     <h2 id="s1">A game in play</h2>
@@ -102,7 +122,7 @@ label.check { font-size: 14px; color: var(--muted); display: flex; align-items: 
         <button id="soundBtn" type="button">Sound off</button>
         <button id="restartBtn" type="button">Restart</button>
       </div>
-      <div id="caption" class="caption" aria-live="polite">Someone says "Let's play keepy uppy"...</div>
+      <div id="caption" class="caption" aria-live="polite">Someone says "Let's play Keepy Uppy"...</div>
       <div class="status">
         <div><b>Balloon:</b> <span id="stBall">–</span></div>
         <div><b>Cozmo:</b> <span id="stCozmo">–</span></div>
@@ -156,7 +176,7 @@ let B,trail,dots;
 const fm=$('floorMarks');bots.forEach(b=>{const p=P(b.hx,b.hz,0),q=0.3*p.ppm;const r=document.createElementNS(NS,'rect');r.setAttribute('x',p.X-q);r.setAttribute('y',p.Y-q*0.28);r.setAttribute('width',2*q);r.setAttribute('height',q*0.56);r.setAttribute('fill','none');r.setAttribute('stroke','#F4F1E6');r.setAttribute('stroke-width','2');r.setAttribute('stroke-dasharray','5 4');fm.appendChild(r);});
 const bShadow=document.createElementNS(NS,'ellipse');bShadow.setAttribute('fill','#000');$('shadows').appendChild(bShadow);
 const pool=[];for(let i=0;i<160;i++){const l=document.createElementNS(NS,'line');l.setAttribute('stroke','#F2C29B');l.setAttribute('stroke-linecap','round');$('trail').appendChild(l);pool.push(l);}
-function reset(){B={mode:'intro',t:0,from:0,to:1,p:0,T:2.2,H:0.8,sx:0,sz:0,sh:1.45,ex:0,ez:0,eh:1.45,x:1.2,z:2.35,h:1.45,streak:0,hits:0,missAt:6,claim:0,party:0,caller:null,nudged:false,beeps:0};trail=[];dots=[];$('wallDots').innerHTML='';say('Someone says "Let\'s play keepy uppy". Three soft beeps, then play starts.');}
+function reset(){B={mode:'intro',t:0,from:0,to:1,p:0,T:2.2,H:0.8,sx:0,sz:0,sh:1.45,ex:0,ez:0,eh:1.45,x:1.2,z:2.35,h:1.45,streak:0,hits:0,missAt:6,claim:0,party:0,caller:null,nudged:false,beeps:0};trail=[];dots=[];$('wallDots').innerHTML='';say('Someone says "Let\'s play Keepy Uppy". Three soft beeps, then play starts.');}
 reset();
 function launch(fromIdx){const f=kids[fromIdx],ti=1-fromIdx,t=kids[ti];B.mode='fly';B.from=fromIdx;B.to=ti;B.p=0;B.T=rnd(2,2.6);B.H=rnd(0.6,0.95);B.sx=f.x;B.sz=f.z-0.15;B.sh=1.45;let ex=clamp(t.x+rnd(-0.6,0.6),0.6,3.4),ez=clamp(t.z+rnd(-0.5,0.4),1.4,3.4);if(Math.abs(ex-f.x)<1.1)ex=clamp(f.x+(f.x<2?1.5:-1.5),0.6,3.4);B.ex=ex;B.ez=ez-0.15;B.eh=1.45;t.tx=ex;t.tz=ez;t.recv=true;f.recv=false;f.wait=rnd(0.5,1.5);}
 function hit(){const k=kids[B.to];B.hits++;B.streak++;k.swing=0.35;tone(NOTES[(B.streak-1)%8]);const c=bots[B.x<2?0:1];c.bounce=0.6;say(`Tap! A soft note plays (note ${(B.streak-1)%8+1} of the tune), and ${c.name} reacts.`);if(B.streak%10===0){B.party=1.8;say('10 in a row! Both robots do a small, quiet celebration.');}launch(B.to);}

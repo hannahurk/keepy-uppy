@@ -31,7 +31,8 @@ TURN_SPEED = 24       # MiP's top turn speed (was 20)
 TURN_SETTLE = 0.10    # s: extra wait after a turn for the camera (was 0.15, 0.12)
 MAX_TURN_STEP = 90   # degrees per turn command
 TURN_RATE = 400      # degrees per second MiP turns at TURN_SPEED (estimate)
-MAX_COZMO_SPEED = 0.20   # m/s: Cozmo's top speed (PyCozmo's MAX_WHEEL_SPEED is 200 mm/s)
+MAX_COZMO_SPEED = 0.24   # m/s (16 Nov: +20%). PyCozmo lists 200 mm/s as his top speed; if his
+                         # motors can't do 240 he simply runs at his real maximum
 # Longest single MiP move between camera checks. Faster = shorter moves, so a fast
 # MiP still can't overshoot the centre line or the border between checks.
 MAX_MOVE = 0.10   # m

@@ -33,7 +33,7 @@ import numpy as np
 
 import room as roomlib
 
-WINDOW = "Keepy Up floor setup"
+WINDOW = "Keepy Uppy floor setup"
 LABELS = ["1 back-left", "2 back-right", "3 front-right", "4 front-left"]  # as in the build guide
 
 

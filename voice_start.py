@@ -1,5 +1,5 @@
 """
-Keepy Up: voice start demo with Cozmo and MiP.
+Keepy Uppy: voice start demo with Cozmo and MiP.
 
 Listens to the room (offline, nothing recorded) for three phrases:
 
@@ -501,7 +501,7 @@ async def main(args):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Keepy Up voice start demo")
+    parser = argparse.ArgumentParser(description="Keepy Uppy voice start demo")
     parser.add_argument("--no-robots", action="store_true", help="voice only, no robots")
     parser.add_argument("--no-cozmo", action="store_true", help="skip Cozmo")
     parser.add_argument("--no-mip", action="store_true", help="skip MiP")

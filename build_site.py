@@ -7,11 +7,18 @@ Usage: python3 build_site.py <exported-guide.html>
 """
 import html
 import re
+import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 SITE = ROOT / "vercel-site"
+
+# The yellow balloon tab icon, on every page. The files are copied into the site root.
+ICON_FILES = ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"]
+ICON_LINKS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+              '<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">\n'
+              '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n')
 
 NAV_CSS = """
 html { scroll-padding-top: 76px; }
@@ -19,6 +26,8 @@ html { scroll-padding-top: 76px; }
 .topbar-inner { max-width: 900px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap;
   padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); }
 .brand { font-family: var(--display); font-weight: 700; font-size: 21px; color: var(--ink); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 7px; }
+.brand img { width: 26px; height: 26px; display: block; }
 .navbtns { display: flex; gap: 8px; flex-wrap: wrap; }
 .navbtn { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--muted); background: var(--card); color: var(--ink);
   text-decoration: none; font-family: var(--body); font-weight: 700; font-size: 15px; line-height: 1.3; }
@@ -37,11 +46,12 @@ def nav(current: str) -> str:
         cur = ' aria-current="page"' if key == current else ""
         return f'<a class="navbtn" href="{href}"{cur}>{label}</a>'
     return ('<header class="topbar"><div class="topbar-inner">'
-            '<a class="brand" href="/">Keepy Up</a>'
+            '<a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Keepy Uppy</a>'
             '<nav class="navbtns" aria-label="Site">'
-            + btn("/", "Animations", "home") + btn("/guide/", "Build guide", "guide")
-            + btn("/run/", "Run it yourself", "run") + btn("/soccer/", "Floor soccer", "soccer")
-            + '<a class="navbtn" href="https://github.com/hannahurk/keepy-up">Code on GitHub <span aria-hidden="true">&#8599;</span></a>' +
+            + btn("/", "Floor Air Soccer", "soccer") + btn("/run/", "Run it yourself", "run")
+            + btn("/guide/", "Build guide", "guide") + btn("/keepy-uppy/", "Keepy Uppy", "home")
+            + btn("/about/", "About", "about")
+            + '<a class="navbtn" href="https://github.com/hannahurk/keepy-uppy">Code on GitHub <span aria-hidden="true">&#8599;</span></a>' +
             "</nav></div></header>\n")
 
 
@@ -51,7 +61,7 @@ SAFETY_HTML = """<div class="safety">
 <ul>
 <li><strong>A grown-up always watches,</strong> within reach of the laptop, and can stop the game at any moment.</li>
 <li><strong>Keep hands and feet clear.</strong> Keep small children's hands and feet out of the robots' way, and nobody sits or lies in the arena while the robots are moving.</li>
-<li><strong>Floor soccer: stay outside the arena.</strong> The people kneel behind their own goal line and only reach in with their hands and arms. Nobody steps into the arena.</li>
+<li><strong>Floor Air Soccer: stay outside the arena.</strong> The people kneel behind their own goal line and only reach in with their hands and arms. Nobody steps into the arena.</li>
 <li><strong>Flat floor only, never a table.</strong> MiP can't sense edges, and Cozmo's own edge stop is switched off, because it stopped him wrongly on the arena floor.</li>
 <li><strong>Nothing else on the arena floor,</strong> such as toys or shoes. The camera can mistake green or pink things for a robot.</li>
 <li><strong>Look after MiP.</strong> MiP is a balancing robot and can tip over. Keep its battery charged (the game screen warns in red under 25%) and give it room.</li>
@@ -65,17 +75,17 @@ SAFETY_HTML = """<div class="safety">
 <li>Press <kbd>Ctrl</kbd>+<kbd>C</kbd>, or close the game window.</li>
 <li>If the game program itself closes unexpectedly, the robot program stops the robots on its own.</li>
 </ul>
-<p class="small">The keys and voice commands are on the floor soccer game screen. Keepy uppy runs from Terminal for now: press <kbd>Ctrl</kbd>+<kbd>C</kbd> there.</p>
+<p class="small">The keys and voice commands are on the Floor Air Soccer game screen. Keepy Uppy runs from Terminal for now: press <kbd>Ctrl</kbd>+<kbd>C</kbd> there.</p>
 <h3>What the robots do by themselves</h3>
 <ul>
 <li><strong>Wait for the start.</strong> The robots don't move until the start sequence ends: "Get ready...", 1, 2, 3, START! With Cozmo playing, they also wait until he has been moved off his charger.</li>
-<li><strong>Go slowly.</strong> Both robots top out at 0.20 m/s, about 20 cm a second.</li>
+<li><strong>Go slowly.</strong> Both robots top out at 0.24 m/s, about a quarter of a metre a second.</li>
 <li><strong>Stay inside the tape.</strong> They aim at least 20 cm inside the taped border, and drive straight back in if they ever end up outside it.</li>
 <li><strong>Keep apart.</strong> A robot won't drive toward the other one when they're close (within 35 cm), and neither does within 20 cm. In simulation they never got closer than 19 cm.</li>
 <li><strong>Stop when they can't see.</strong> A robot stops if the camera loses sight of it, or of the balloon, for half a second, or if the camera stops sending. When it's hidden under the balloon, it waits.</li>
 <li><strong>MiP's Bluetooth.</strong> If it drops, MiP stops where it is and reconnects by itself.</li>
 </ul>
-<p class="small">These describe floor soccer, the game played with the real robots so far. Keepy uppy uses the same stops when a robot or the balloon is out of sight and the same arena limits, with a lower top speed (0.10 m/s), and hasn't been played with the real robots yet.</p>
+<p class="small">These describe Floor Air Soccer, the game played with the real robots so far. Keepy Uppy uses the same stops when a robot or the balloon is out of sight and the same arena limits, with a lower top speed (0.10 m/s), and hasn't been played with the real robots yet.</p>
 <h3>Calm and sensory-friendly</h3>
 <ul>
 <li><strong>Quiet sounds.</strong> The robots' voices and the sound effects are short and kept low, with no sudden loud noises. The game sounds play through the laptop, so the grown-up controls the volume.</li>
@@ -108,11 +118,12 @@ def build_home() -> None:
     head, body = src[:i], src[i:]
     body = body.replace("<!-- SAFETY -->", SAFETY_HTML)
     page = ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
-            "<meta name=\"description\" content=\"Animated preview of a sensory keepy up game where Cozmo and MiP follow the balloon and a projected line traces its path.\">\n"
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n" + ICON_LINKS +
+            "<meta name=\"description\" content=\"Animated preview of a sensory Keepy Uppy game where Cozmo and MiP follow the balloon and a projected line traces its path.\">\n"
             "<style>body{margin:0}" + NAV_CSS + SAFETY_CSS + "</style>\n" + head +
             "</head>\n<body>\n" + nav("home") + body + "\n</body>\n</html>\n")
-    (SITE / "index.html").write_text(page)
+    (SITE / "keepy-uppy").mkdir(exist_ok=True)
+    (SITE / "keepy-uppy" / "index.html").write_text(page)
 
 
 GUIDE_HEAD = """<!doctype html>
@@ -120,8 +131,9 @@ GUIDE_HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Keepy Up Balloon Build Guide</title>
-<meta name="description" content="Step-by-step guide to building a sensory-friendly keepy up game where Cozmo and MiP follow the balloon, with a webcam and a projected wall drawing.">
+<title>Keepy Uppy Balloon Build Guide</title>
+<!-- ICONS -->
+<meta name="description" content="Step-by-step guide to building a sensory-friendly Keepy Uppy game where Cozmo and MiP follow the balloon, with a webcam and a projected wall drawing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700&display=swap">
@@ -156,7 +168,8 @@ pre { background:var(--card); border:1px solid var(--line); border-radius:10px; 
 .dlbtn:hover { text-decoration:underline; text-underline-offset:3px; box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
 .dlbtn:active { transform:translateY(1px); }
 .dlbtn:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-""" + NAV_CSS + """
+"""
+GUIDE_HEAD = GUIDE_HEAD.replace("<!-- ICONS -->\n", ICON_LINKS) + NAV_CSS + """
 </style>
 </head>
 <body>
@@ -182,7 +195,7 @@ GUIDE_FOOT = """
 
 TAGS_URL = "https://keepy-upy.vercel.app/guide/tags.pdf"
 TAGS_BLOCK = """
-<p class="download"><a class="dlbtn" href="tags.pdf" download="keepy-up-robot-tags.pdf">&darr; Download the robot tags (PDF, 1 page)</a></p>
+<p class="download"><a class="dlbtn" href="tags.pdf" download="keepy-uppy-robot-tags.pdf">&darr; Download the robot tags (PDF, 1 page)</a></p>
 <figure><img src="img/tags-preview.png" alt="The printable tag sheet: two copies of tag 1 for Cozmo (4 cm) and two of tag 2 for MiP (5 cm), each with a FRONT arrow, a dashed cut line, and a 10 cm check line at the top." loading="lazy">
 <figcaption>The robot tags sheet. Print it landscape at 100%, then check the top line measures 10 cm.</figcaption></figure>
 """
@@ -299,6 +312,12 @@ figure.svgfig figcaption { color:var(--muted); }
 .news-card { margin:20px 0; padding:16px 20px; border-radius:12px; background:var(--accent); color:var(--accent-ink); }
 .news-card p { margin:4px 0; max-width:none; }
 .news-card .news-title { font-family:var(--display); font-weight:700; font-size:24px; }
+.realvid { margin:10px 0 0; }
+.realvid video { width:100%; height:auto; display:block; border-radius:12px; background:#000; }
+.realvid-ctl { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:10px 0 4px; }
+.news-card a { color:var(--accent-ink); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.news-card ul { margin:6px 0; padding-left:22px; }
+.news-card li { margin:6px 0; }
 ol.countdown { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
 ol.countdown li { margin:0; padding:8px 16px; border:1px solid var(--line); border-radius:999px; background:var(--card); font-weight:700; }
 ol.countdown li:last-child { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
@@ -328,10 +347,12 @@ svg .k-arm { stroke:var(--muted); stroke-width:7; stroke-linecap:round; } svg .k
 """
 
 PAGES = {
-    "run": ("run-it-yourself.html", "run", "Run Keepy Up Yourself",
-            "How to set up and run the Keepy Up software: ceiling camera, taped arena, robot markers, balloon colour, robot tests and both games. Work in progress."),
-    "soccer": ("floor-soccer.html", "soccer", "Floor Soccer with Robots",
-               "Floor soccer on the Keepy Up arena: two people against Cozmo and MiP, air-hockey style, with an automatic scorekeeper. Rules, robot defence and how to run it."),
+    "about": ("about.html", "about", "About Keepy Uppy",
+              "About Keepy Uppy: a sensory-friendly play room game with Cozmo, MiP and a balloon. Quiet sounds, a calm start, slow robots and no flashing lights."),
+    "run": ("run-it-yourself.html", "run", "Run Keepy Uppy Yourself",
+            "How to set up and run the Keepy Uppy software: ceiling camera, taped arena, robot markers, balloon colour, robot tests and both games. Work in progress."),
+    "soccer": ("floor-soccer.html", "", "Floor Air Soccer with Robots",
+               "Floor Air Soccer on the Keepy Uppy arena: two people against Cozmo and MiP, with an automatic scorekeeper. Rules, robot defence and how to run it."),
 }
 
 
@@ -339,8 +360,8 @@ def build_page(key: str) -> None:
     src, folder, title, desc = PAGES[key]
     body = (ROOT / src).read_text().replace("<!-- SAFETY -->", SAFETY_HTML)
     head = (GUIDE_HEAD
-            .replace("<title>Keepy Up Balloon Build Guide</title>", f"<title>{title}</title>")
-            .replace('content="Step-by-step guide to building a sensory-friendly keepy up game where Cozmo and MiP follow the balloon, with a webcam and a projected wall drawing."',
+            .replace("<title>Keepy Uppy Balloon Build Guide</title>", f"<title>{title}</title>")
+            .replace('content="Step-by-step guide to building a sensory-friendly Keepy Uppy game where Cozmo and MiP follow the balloon, with a webcam and a projected wall drawing."',
                      f'content="{desc}"')
             .replace("</style>", RUN_CSS + SAFETY_CSS + "</style>"))
     page = (head + nav(key) + '<div class="wrap"><main id="top">\n' + body +
@@ -351,6 +372,8 @@ def build_page(key: str) -> None:
 
 
 if __name__ == "__main__":
+    for name in ICON_FILES:
+        shutil.copy(ROOT / name, SITE / name)
     build_home()
     build_guide(sys.argv[1])
     for key in PAGES:

@@ -1,5 +1,5 @@
 """
-Floor soccer referee: listens to tracker.py, spots goals and keeps score.
+Floor Air Soccer referee: listens to tracker.py, spots goals and keeps score.
 
     python soccer.py                         # robots defend the right goal, people the left
     python soccer.py --robots-defend left
@@ -50,7 +50,7 @@ import numpy as np
 
 import room as roomlib
 
-WINDOW = "Floor soccer"
+WINDOW = "Floor Air Soccer"
 ON_FLOOR = 0.60       # m: balloon centre below this counts as rolling on the floor
 KICKOFF_HOLD = 1.0    # s: balloon must sit on the floor inside the play area this long
 GOAL_SHOW = 3.0       # s: how long "GOAL!" stays up
@@ -259,7 +259,7 @@ def draw(ref, msg, connected):
         (tw, _), _ = cv2.getTextSize(txt, cv2.FONT_HERSHEY_SIMPLEX, scale, thick)
         cv2.putText(img, txt, ((W - tw) // 2, y), cv2.FONT_HERSHEY_SIMPLEX, scale, color, thick, cv2.LINE_AA)
 
-    centred("Floor soccer", 70, 1.4, (200, 200, 200))
+    centred("Floor Air Soccer", 70, 1.4, (200, 200, 200))
     centred(f"People  {ref.score['people']}  -  {ref.score['robots']}  Robots", 200, 2.6, (255, 255, 255), 5)
     colour = {"play": (80, 220, 80), "goal": (0, 215, 255), "out": (0, 140, 255), "won": (255, 200, 0)}.get(ref.state, (200, 200, 200))
     status = "Paused (SPACE to resume)" if ref.paused else ref.message
@@ -325,7 +325,7 @@ def listen(url, latest):
 
 
 def main():
-    p = argparse.ArgumentParser(description="Referee floor soccer and keep score.")
+    p = argparse.ArgumentParser(description="Referee Floor Air Soccer and keep score.")
     p.add_argument("--url", default="ws://localhost:8765", help="Where tracker.py is streaming")
     p.add_argument("--robots-defend", choices=["left", "right"], default="right")
     p.add_argument("--goal-width", type=float, default=roomlib.GOAL_WIDTH, help="Goal mouth in metres")

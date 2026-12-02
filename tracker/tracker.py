@@ -1,5 +1,5 @@
 """
-Keepy Up tracker: watches the room through the webcam, finds each robot (by its
+Keepy Uppy tracker: watches the room through the webcam, finds each robot (by its
 AprilTag, or by the coloured tape on top) and the balloon, and streams their
 positions over a WebSocket.
 
@@ -47,7 +47,7 @@ import room as roomlib
 LOST_AFTER = 0.5  # seconds without a sighting before "seen" goes false
 HIDDEN_HOLD = 2.0  # seconds a robot hidden under the balloon keeps its last spot
 MEASURE_FRAMES = 15  # readings averaged when measuring the balloon on the floor
-WINDOW = "Keepy Up tracker"
+WINDOW = "Keepy Uppy tracker"
 SLIDERS = "Balloon colour"
 
 

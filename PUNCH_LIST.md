@@ -8,7 +8,7 @@ Last updated: 13 November 2026
 - [x] Both robots (Cozmo and MiP) connect at the same time
 - [x] Voice commands work for the robots
 - [x] AR tape plan for the arena (live tape view on the camera)
-- [x] Two games in scope: keepy uppy and floor soccer (2 people vs 2 robots, air-hockey style)
+- [x] Two games in scope: Keepy Uppy and Floor Air Soccer (2 people vs 2 robots, air-hockey style)
 
 **Built and tested in simulation**
 - [x] Balloon tracking: floor spot and height from the ceiling camera (yellow colour, AI backup)
@@ -41,8 +41,8 @@ Last updated: 13 November 2026
        Camera repositioned so all four corners are in view.
 2. [x] All tape done for both games and checked against the plan on camera (8 Nov):
        purple border and corner crosses, pink centre line, pink goal lines and posts,
-       blue keepy uppy rest squares (back corners), pink soccer robot squares by the
-       robots' goal. The pink centre line doubles as the keepy uppy middle line.
+       blue Keepy Uppy rest squares (back corners), pink soccer robot squares by the
+       robots' goal. The pink centre line doubles as the Keepy Uppy middle line.
 3. [x] Arena measured: width 10'-0" (corner 1 to 2), depth 5'-4" (corner 1 to 4).
        On camera these don't quite fit together (picture ratio 1.78, measured 1.88).
        Optional: re-measure the depth at both ends, and the width along top and
@@ -85,13 +85,13 @@ Last updated: 13 November 2026
 
 ## Then: robot testing (robots are paused until you say go)
 
-16. [ ] Keepy uppy dry run (no robots move): `python chase.py --dry-run`
-17. [ ] Keepy uppy with the real robots, low speed, one robot at a time, then both.
+16. [ ] Keepy Uppy dry run (no robots move): `python chase.py --dry-run`
+17. [ ] Keepy Uppy with the real robots, low speed, one robot at a time, then both.
         Check they turn the right way.
 18. [x] Robots bumping in soccer: fixed with strips (see 19) and a keep-apart rule:
         within 35 cm the robot not going for the balloon won't drive toward the other;
         within 20 cm neither does. In simulation never closer than 19 cm.
-19. [~] Soccer with the real robots: double-click "Keepy Up Soccer" on the Desktop.
+19. [~] Soccer with the real robots: double-click "Floor Air Soccer" on the Desktop.
         Done so far:
         - MiP alone, live (8 Nov, about 18 min): the whole game worked (serves, outs,
           goals), people 1 - robots 2.
@@ -101,7 +101,9 @@ Last updated: 13 November 2026
           the limit or out of the arena.
         - Both robots inside the border: targets stay inside the 20 cm safety zone and
           they slow down near the border.
-        - Same speed: both top out at 0.20 m/s, Cozmo's fastest (12 Nov; was 0.18).
+        - Same speed: both top out at 0.24 m/s and turn at up to 216 deg/s (16 Nov: 20%
+          faster; was 0.20 m/s). PyCozmo lists 0.20 m/s as Cozmo's top speed: if he can't
+          go faster he runs at his maximum. Check in the next game.
         - Cozmo: cliff stop is off (it locked his wheels on the first try, 10 Nov; the
           floor is flat and the camera keeps him inside the tape). Green patch re-stuck,
           seen 100% of the time.
@@ -111,7 +113,7 @@ Last updated: 13 November 2026
           Wi-Fi, big score, what each robot is doing, MiP's battery, p pause, q stop,
           summary with "play again". Voice "start" / "stop" (see 23). If the screen
           closes, the robots stop.
-        - Logs in keepy-up/logs/ (robots, camera, scoreboard), with each robot's
+        - Logs in keepy-uppy/logs/ (robots, camera, scoreboard), with each robot's
           status and the time.
         - First real test, both robots (11 Nov evening): failed. MiP crept backwards
           instead of going for the balloon (the slow speed setting was too weak for it;
@@ -143,7 +145,7 @@ Last updated: 13 November 2026
           are gentle, and once it took ~13 s lining up behind the balloon.
         - Clean-up (12 Nov): removed code nothing used: an unused stop command, the
           Cozmo cliff-stop option (Cozmo's own cliff stop is still switched off), the
-          animations switch and the old keepy uppy animation list.
+          animations switch and the old Keepy Uppy animation list.
         Still to do:
         a. [x] MiP only, on home Wi-Fi: goes after the balloon at 0.20 m/s (11 Nov, 10:39 pm).
         e. [x] Cozmo: connect him once with the official Cozmo app so it updates his
@@ -205,16 +207,16 @@ Last updated: 13 November 2026
         Chase sound (12 Nov): a quiet "vroom" or excited sound with an arm lift when
         he sets off after the balloon, at most every 10 s; idle sounds wait while he
         chases. About 6 arm lifts a minute instead of 4. Tested with a pretend Cozmo.
-        Goodnight at the end: not needed (you, 13 Nov). Keepy uppy reactions: checked off by
+        Goodnight at the end: not needed (you, 13 Nov). Keepy Uppy reactions: checked off by
         you (12 Nov).
-21. [x] MiP behaviours. Soccer sounds done (see 19). Keepy uppy: checked off by you (12 Nov).
-22. [ ] Test both games end to end with people playing: keepy uppy, then floor soccer
+21. [x] MiP behaviours. Soccer sounds done (see 19). Keepy Uppy: checked off by you (12 Nov).
+22. [ ] Test both games end to end with people playing: Keepy Uppy, then Floor Air Soccer
         with the scoreboard.
 23. [x] Voice commands in the games. Soccer done (11 Nov): say "start" to start
         (menu, checklist, end screen; also carries on after a pause) and "stop" to stop
         the game. Offline (Vosk, same voice model as the voice app), listens for those two
         words only, nothing saved. Tested with recorded speech and a pretend microphone;
-        not yet with a real voice in the room. Keepy uppy: checked off by you (12 Nov).
+        not yet with a real voice in the room. Keepy Uppy: checked off by you (12 Nov).
 
 ## Final step: sound
 
@@ -236,9 +238,9 @@ Last updated: 13 November 2026
     - [x] Game started (soccer: "Go!")
     - [x] Goal scored (soccer)
     - [x] A team wins (soccer)
-    - [x] Balloon falls to the floor (keepy uppy): checked off by you (12 Nov)
+    - [x] Balloon falls to the floor (Keepy Uppy): checked off by you (12 Nov)
     - [x] Soccer sound effects on the Mac's speakers (12 Nov; Angry Birds clips you
-          chose, in keepy-up/sounds/; home use only, keep them off the website):
+          chose, in keepy-uppy/sounds/; home use only, keep them off the website):
           start (robots released, and "play again"), every goal, the win (on the winning
           goal: goal sound, then win sound), near miss (the balloon's
           middle within 30 cm of a goal line between the posts, then away without a goal;

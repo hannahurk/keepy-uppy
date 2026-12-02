@@ -1,43 +1,28 @@
 <h1>Run it yourself</h1>
-<p class="lead">How to set up the Keepy Up software on your own laptop: the ceiling camera, the taped arena, the robot markers, the balloon and the robots. One arena and one tracker run both games: keepy uppy and <a href="/soccer/">floor soccer</a>. The <a href="/guide/">build guide</a> covers what to buy.</p>
+<p class="lead">This page takes you from an empty floor to a working game, step by step: the ceiling camera, the taped arena, the robot markers, the balloon and the robots. One arena and one tracker run both games: <a href="/">Floor Air Soccer</a>, the main game, and Keepy Uppy. The <a href="/guide/">build guide</a> covers what to buy.</p>
 <p class="lead"><strong>Before playing, read the <a href="#safety">safety rules</a>.</strong> The robots don't see people, so a grown-up always watches.</p>
 
-<section class="wip" aria-labelledby="progress">
-<h2 id="progress" class="wip-title">Progress</h2>
-<p class="small">Last updated 13 November 2026</p>
-<p class="news"><strong>Big news:</strong> on 13 November, Cozmo and MiP played a whole game of <a href="/soccer/">floor soccer</a> together for the first time, about five and a half minutes with goals both ways. Each robot also plays on its own.</p>
-<h3>Done</h3>
-<ul class="done">
-<li>Arena taped for both games and checked on camera. The tracker's floor map fits the tape within about 5 cm.</li>
-<li>Balloon tracking from the ceiling camera, including its height.</li>
-<li>Robot tracking with coloured tape on top: Cozmo found in 98% of camera frames and MiP in 100%.</li>
-<li>Floor soccer with the real robots: Cozmo alone, MiP alone, and both together.</li>
-<li>A game screen, opened from a button on the Mac's desktop, with a live score and what each robot is doing.</li>
-<li>Voice commands: say "start" and "stop". The microphone listens offline for those two words only, and nothing is recorded.</li>
-<li>A start sequence before every game, game sound effects, and Cozmo's personality: his eyes, faces and arm lifts.</li>
-<li>Reliability: MiP's Bluetooth reconnects by itself if it drops, and the game sends Cozmo less Wi-Fi traffic.</li>
+<div class="news-card" role="note">
+<p class="news-title">New to this? Start here</p>
+<ul>
+<li><strong>No coding needed.</strong> You copy commands from this page into Terminal, the Mac app for typing commands, and press Return. If a command gives an error, copy the whole message into an AI chat assistant and ask what it means.</li>
+<li><strong>What you need:</strong> a Mac, a Cozmo and a MiP robot (both are no longer made, so look for them second-hand), a USB webcam you can mount above the arena, coloured floor tape and a balloon. Step 1 has the full list.</li>
+<li><strong>Go in order.</strong> Each step builds on the one before, and each ends with a quick check so you know it worked.</li>
+<li><strong>Words you might not know</strong>, like "tracker" and "Terminal", are explained in the <a href="/guide/">build guide</a>'s basics section.</li>
 </ul>
-<h3>Coming next</h3>
-<ol>
-<li>A live soccer game with the newest changes.</li>
-<li>Checking MiP's sounds by ear.</li>
-<li>Keepy uppy with the real robots.</li>
-<li>Full games with people playing.</li>
-</ol>
-<h3>Safety</h3>
-<p>People and children aren't tracked, so the robots don't slow down near them. A grown-up always watches, and speeds stay low.</p>
-</section>
+</div>
+
 
 <section class="getcode" aria-labelledby="code">
 <h2 id="code" class="wip-title">Get the code</h2>
 <p>The code is on GitHub, which always has the newest version: the tracker, both games, the soccer game screen, the tape guide, the robot tests and the voice demo.</p>
-<p class="download"><a class="dlbtn" href="https://github.com/hannahurk/keepy-up">Code on GitHub &#8599;</a></p>
+<p class="download"><a class="dlbtn" href="https://github.com/hannahurk/keepy-uppy">Code on GitHub &#8599;</a></p>
 <p>There are two ways to get it:</p>
 <ul>
-<li><strong>Download it:</strong> on the GitHub page, click the green <strong>Code</strong> button, then <strong>Download ZIP</strong>, and unzip it. The folder is called <code>keepy-up-main</code>.</li>
-<li><strong>Copy it with git:</strong> in Terminal, run the line below. The folder is called <code>keepy-up</code>.</li>
+<li><strong>Download it:</strong> on the GitHub page, click the green <strong>Code</strong> button, then <strong>Download ZIP</strong>, and unzip it. The folder is called <code>keepy-uppy-main</code>.</li>
+<li><strong>Copy it with git:</strong> in Terminal, run the line below. The folder is called <code>keepy-uppy</code>.</li>
 </ul>
-<pre><code>git clone https://github.com/hannahurk/keepy-up.git</code></pre>
+<pre><code>git clone https://github.com/hannahurk/keepy-uppy.git</code></pre>
 <p>Then set it up as in step 2, which follows <code>tracker/README.md</code>.</p>
 <p class="small"><strong>Not included:</strong> the sound files (they come from the Angry Birds and Cozmo apps, so they aren't ours to share), the game logs, and any camera pictures or recordings. The games run silently without sounds; step 9 explains how to add your own.</p>
 </section>
@@ -54,8 +39,8 @@
 <li><a href="#sizes">Check the robot sizes</a></li>
 <li><a href="#balloon">Teach it the balloon</a></li>
 <li><a href="#robots">Test the robots on their own</a></li>
-<li><a href="#keepy">Play keepy uppy</a></li>
-<li><a href="#soccer">Play floor soccer</a></li>
+<li><a href="#soccer">Play Floor Air Soccer</a></li>
+<li><a href="#keepy">Play Keepy Uppy</a></li>
 <li><a href="#safety">Safety</a></li>
 <li><a href="#message">For programmers: the position stream</a></li>
 </ol>
@@ -63,10 +48,10 @@
 
 <h2 id="need">1. What you need</h2>
 <ul>
-<li>A Mac laptop with Python 3 (the code was built with Python 3.9). Other computers should work, but the steps here are for a Mac.</li>
-<li>A USB webcam on the ceiling. Ours is the EMEET SmartCam C960 (1080p).</li>
+<li>A Mac (laptop or desktop) with Wi-Fi, Bluetooth, a USB port and Python 3. The code was built with Python 3.9. Windows and Linux computers aren't supported: the game's sounds and music, its Cozmo Wi-Fi check and the desktop button use tools only Macs have.</li>
+<li>A USB webcam, mounted high above the arena and pointing down. Ours is the EMEET SmartCam C960 (1080p).</li>
 <li>Cozmo, and a MiP with Bluetooth.</li>
-<li>A yellow balloon. Ours is about 13 in (33 cm) wide.</li>
+<li>A yellow balloon. Ours is about 12–13 in (31–33 cm) wide.</li>
 <li>Floor tape in three colours: purple, pink and blue.</li>
 <li>Small pieces of coloured tape for the robots: green, pink and blue.</li>
 <li>A tape measure.</li>
@@ -75,8 +60,8 @@
 
 <h2 id="install">2. Install the software</h2>
 <p>Open <strong>Terminal</strong> and go into the code's <code>tracker</code> folder. If you copied it with git into your home folder, that's:</p>
-<pre><code>cd ~/keepy-up/tracker</code></pre>
-<p>If you downloaded the ZIP into Downloads, it's <code>cd ~/Downloads/keepy-up-main/tracker</code> instead. Then run these one at a time, as in <code>tracker/README.md</code>:</p>
+<pre><code>cd ~/keepy-uppy/tracker</code></pre>
+<p>If you downloaded the ZIP into Downloads, it's <code>cd ~/Downloads/keepy-uppy-main/tracker</code> instead. Then run these one at a time, as in <code>tracker/README.md</code>:</p>
 <pre><code>python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -84,19 +69,19 @@ pip install pillow certifi
 python3 -m pycozmo.resources download</code></pre>
 <p>The first three lines make a Python setup just for this project and install what it needs from <code>requirements.txt</code>. The fourth adds two extras for the voice demo, and the last downloads Cozmo's animation files, once. The voice commands download a small English voice model (about 40 MB) the first time they run, and after that work offline.</p>
 <p><strong>Every time you open a new Terminal window</strong>, start with:</p>
-<pre><code>cd ~/keepy-up/tracker
+<pre><code>cd ~/keepy-uppy/tracker
 source .venv/bin/activate</code></pre>
 <p>When macOS asks to let Terminal use the camera, microphone or Bluetooth, choose Allow.</p>
 
 <h2 id="camera">3. Put up the camera</h2>
-<p>Fix the webcam to the ceiling, pointing straight down. In our room:</p>
+<p>Mount the webcam high above the arena, pointing straight down. How you mount it depends on your space: we attached ours near the ceiling with a C-clamp camera mount. In our room:</p>
 <ul>
 <li>the ceiling is <strong>6'-10¼"</strong> (2.09 m) high</li>
 <li>the camera lens is <strong>6'-6"</strong> (1.98 m) above the floor</li>
 <li>the lens sees about <strong>82°</strong> across, which covers the whole 10 × 5⅓ ft arena</li>
 </ul>
 <p>Measure from the floor to the lens with a tape measure and write it down: you need it in steps 4 and 5. The top of the camera picture is called the <strong>back</strong> of the arena, and the bottom the <strong>front</strong>.</p>
-<p><strong>Which camera number?</strong> The commands below use <code>--source 0</code>, which is our EMEET. If a command shows the wrong camera (for example, the laptop's own), try <code>--source 1</code>.</p>
+<p><strong>Which camera number?</strong> Plug the webcam in before you run any command. The commands below use <code>--source 0</code>, which is our EMEET when it's plugged in. If it isn't plugged in, <code>--source 0</code> is the laptop's own camera. If a command shows the wrong camera, press Q and try <code>--source 1</code>.</p>
 <details>
 <summary>Can't use the ceiling? A corner clamp also works</summary>
 <p>Clamp the webcam high in a corner and tilt it down, as in Part 1 of the <a href="/guide/">build guide</a>. The tracker works out the camera's height and angle itself, so leave out <code>--camera-height</code> in step 5. The steps on this page were tested with the ceiling camera.</p>
@@ -107,7 +92,7 @@ source .venv/bin/activate</code></pre>
 <figure class="svgfig wide">
 <div class="hscroll"><svg viewBox="0 0 720 470" role="img" aria-labelledby="arenaT arenaD">
 <title id="arenaT">The taped arena, seen from above</title>
-<desc id="arenaD">A purple rectangle 10 feet wide and 5 feet 4 inches deep, with purple crosses at the corners numbered 1 back-left, 2 back-right, 3 front-right and 4 front-left. A pink centre line splits it into left and right halves. Pink goals 72 cm wide sit in the middle of each short end. Blue 42 cm squares in the two back corners are Cozmo's and MiP's keepy uppy rest squares. Two pink 30 cm squares just inside the right-hand goal, by its top and bottom posts, are where Cozmo and MiP wait in floor soccer.</desc>
+<desc id="arenaD">A purple rectangle 10 feet wide and 5 feet 4 inches deep, with purple crosses at the corners numbered 1 back-left, 2 back-right, 3 front-right and 4 front-left. A pink centre line splits it into left and right halves. Pink goals 72 cm wide sit in the middle of each short end. Blue 42 cm squares in the two back corners are Cozmo's and MiP's Keepy Uppy rest squares. Two pink 30 cm squares just inside the right-hand goal, by its top and bottom posts, are where Cozmo and MiP wait in Floor Air Soccer.</desc>
 <text x="360" y="30" class="lbl muted" text-anchor="middle">Back (top of the camera picture)</text>
 <rect x="60" y="50" width="600" height="320" class="t-purple"/>
 <line x1="360" y1="50" x2="360" y2="370" class="t-pink"/>
@@ -133,26 +118,26 @@ source .venv/bin/activate</code></pre>
 <text x="360" y="402" class="lbl muted" text-anchor="middle">Front</text>
 <line x1="60" y1="420" x2="660" y2="420" class="dim"/><text x="360" y="442" class="lbl" text-anchor="middle">10'-0" (3.05 m): cross 1 to cross 2</text>
 <line x1="24" y1="70" x2="24" y2="350" class="dim"/><text x="14" y="210" class="lbl" text-anchor="middle" transform="rotate(-90 14 210)">5'-4" (1.63 m)</text>
-<g class="legend"><rect x="120" y="452" width="14" height="14" class="lg-purple"/><text x="140" y="464" class="sm">purple: both games</text>
-<rect x="300" y="452" width="14" height="14" class="lg-pink"/><text x="320" y="464" class="sm">pink: floor soccer</text>
-<rect x="470" y="452" width="14" height="14" class="lg-blue"/><text x="490" y="464" class="sm">blue: keepy uppy</text></g>
+<g class="legend"><rect x="90" y="452" width="14" height="14" class="lg-purple"/><text x="110" y="464" class="sm">purple: both games</text>
+<rect x="270" y="452" width="14" height="14" class="lg-pink"/><text x="290" y="464" class="sm">pink: Floor Air Soccer</text>
+<rect x="470" y="452" width="14" height="14" class="lg-blue"/><text x="490" y="464" class="sm">blue: Keepy Uppy</text></g>
 </svg></div>
-<figcaption>Seen from above, as the ceiling camera sees it, drawn to scale. The robots defend the right-hand goal in floor soccer.</figcaption>
+<figcaption>Seen from above, as the ceiling camera sees it, drawn to scale. The robots defend the right-hand goal in Floor Air Soccer.</figcaption>
 </figure>
 <div class="table-wrap"><table>
 <thead><tr><th>Tape</th><th>What it marks</th><th>Game</th></tr></thead>
 <tbody>
 <tr><td><span class="sw sw-purple"></span>Purple</td><td>The border, and a cross at each corner. Cross 1 is back-left, 2 back-right, 3 front-right and 4 front-left.</td><td>Both</td></tr>
-<tr><td><span class="sw sw-pink"></span>Pink</td><td>The centre line. In keepy uppy it splits Cozmo's half (left) from MiP's (right); in soccer, the robots may cross it up to their reach line, halfway into the people's half.</td><td>Both</td></tr>
-<tr><td><span class="sw sw-pink"></span>Pink</td><td>A goal 72 cm wide in the middle of each short end: a post at each side and the goal line between them.</td><td>Floor soccer</td></tr>
-<tr><td><span class="sw sw-pink"></span>Pink</td><td>Two 30 cm squares just inside the robots' goal, where the robots wait: Cozmo by the top (back) post, MiP by the bottom (front) post.</td><td>Floor soccer</td></tr>
-<tr><td><span class="sw sw-blue"></span>Blue</td><td>A 42 cm rest square in each back corner, 6 cm in from the border: Cozmo's on the left, MiP's on the right.</td><td>Keepy uppy</td></tr>
+<tr><td><span class="sw sw-pink"></span>Pink</td><td>The centre line. In Keepy Uppy it splits Cozmo's half (left) from MiP's (right); in soccer, the robots may cross it up to their reach line, halfway into the people's half.</td><td>Both</td></tr>
+<tr><td><span class="sw sw-pink"></span>Pink</td><td>A goal 72 cm wide in the middle of each short end: a post at each side and the goal line between them.</td><td>Floor Air Soccer</td></tr>
+<tr><td><span class="sw sw-pink"></span>Pink</td><td>Two 30 cm squares just inside the robots' goal, where the robots wait: Cozmo by the top (back) post, MiP by the bottom (front) post.</td><td>Floor Air Soccer</td></tr>
+<tr><td><span class="sw sw-blue"></span>Blue</td><td>A 42 cm rest square in each back corner, 6 cm in from the border: Cozmo's on the left, MiP's on the right.</td><td>Keepy Uppy</td></tr>
 </tbody></table></div>
 <h3>Let the camera show you where to tape</h3>
 <p><code>tape_guide.py</code> draws the tape marks on the live camera picture, so you can tape exactly where they appear. Run it from the <code>tracker</code> folder, with your own lens height:</p>
 <pre><code>cd tracker
-python tape_guide.py --source 0 --camera-height 1.98                 # keepy uppy marks
-python tape_guide.py --source 0 --camera-height 1.98 --game soccer   # floor soccer marks</code></pre>
+python tape_guide.py --source 0 --camera-height 1.98                 # Keepy Uppy marks
+python tape_guide.py --source 0 --camera-height 1.98 --game soccer   # Floor Air Soccer marks</code></pre>
 <p>While it's running, <kbd>+</kbd> and <kbd>-</kbd> make the arena wider or narrower, <kbd>]</kbd> and <kbd>[</kbd> make it deeper or shallower, <kbd>G</kbd> switches games, and <kbd>Q</kbd> quits. When you quit, it prints where each mark goes, measured from cross 1. The sizes on screen are approximate, so <strong>measure the real distances</strong> once the tape is down.</p>
 
 <h2 id="floor">5. Teach the tracker the floor</h2>
@@ -224,14 +209,8 @@ python tape_guide.py --source 0 --camera-height 1.98 --game soccer   # floor soc
 </svg>
 </figure>
 </div>
-<p>With this tape, the tracker found Cozmo in 98% of camera frames and MiP in 100%. Green things outside the arena are ignored.</p>
+<p>With this tape, in our 8 November tests, the tracker found Cozmo in 98% of camera frames and MiP in 100%. On 17 November it didn't find Cozmo at all, so we're re-testing. Green things outside the arena are ignored.</p>
 <p><strong>When the balloon is right over a robot</strong>, the camera can't see that robot. The tracker keeps its last position for up to 2 seconds, and the robot holds still until it's seen again. This is on purpose, for safety.</p>
-<details>
-<summary>Why not printed AprilTags?</summary>
-<p>We first tried printed AprilTags (4 cm on Cozmo, 5 cm on MiP). From a 6½ ft ceiling they were too small: the camera read them in only 1–14% of frames. The tracker still reads a tag if it can see one, which may help with a camera closer to the floor, or with bigger tags.</p>
-<p class="download"><a class="dlbtn" href="/guide/tags.pdf" download="keepy-up-robot-tags.pdf">&darr; Download the robot tags (PDF, 1 page)</a></p>
-<p>Print at 100% ("Actual size") and check the line at the top measures 10 cm. Lay each tag flat on top of its robot, facing up, with the printed arrow pointing toward the robot's face. <code>python tag_view.py --source 0</code> shows which tags the camera can read.</p>
-</details>
 
 <h2 id="sizes">7. Check the robot sizes</h2>
 <p>The tracker knows roughly how big each robot is. It uses this to report the robot's middle, to draw a box around each robot in the preview, to keep the robots inside the arena, and to ignore the robots when it looks for the balloon.</p>
@@ -255,11 +234,11 @@ python tape_guide.py --source 0 --camera-height 1.98 --game soccer   # floor soc
 <li>Hold the balloon in view. Drag the sliders until only the balloon shows white, then press <kbd>S</kbd> to save.</li>
 <li>Rest the balloon on the floor in view and press <kbd>F</kbd>. This measures its width, which the tracker uses to work out how high the balloon is.</li>
 </ol>
-<p><strong>Check:</strong> ours measured 32.7 cm (about 13 in) wide. Resting on the floor, the tracker should then read its height as about half its width (16 cm for ours), because the height is measured to the balloon's centre.</p>
+<p><strong>Check:</strong> ours measured 31–33 cm (about 12–13 in) wide. Resting on the floor, the tracker should then read its height as about half its width (about 15 cm for ours), because the height is measured to the balloon's centre. On 17 November ours read 23–28 cm instead, which we're looking into (see Known limits).</p>
 <p>Other keys: <kbd>T</kbd> shows or hides the sliders, and <kbd>Q</kbd> quits. Pictures are processed in memory and never saved.</p>
 
 <h2 id="robots">9. Test the robots on their own</h2>
-<p>Do these before the games, from the main <code>keepy-up</code> folder (<code>cd ..</code> if you're in <code>tracker</code>). None of these use the camera, so the robots can't see: give each robot about 2 × 2 m of clear floor and keep children out of the way.</p>
+<p>Do these before the games, from the main <code>keepy-uppy</code> folder (<code>cd ..</code> if you're in <code>tracker</code>). None of these use the camera, so the robots can't see: give each robot about 2 × 2 m of clear floor and keep children out of the way.</p>
 <h3>Connect the robots</h3>
 <ul>
 <li><strong>MiP</strong> uses Bluetooth. Stand it up and let it balance first. MiP has no edge sensor, so only ever run it on the floor.</li>
@@ -267,7 +246,7 @@ python tape_guide.py --source 0 --camera-height 1.98 --game soccer   # floor soc
 </ul>
 <p><strong>If Cozmo connects but won't move</strong> (no face, no wheels), his software may have fallen back to a recovery mode. Connect him once with the official Cozmo app on a phone or tablet, which updates his software, then try again. That fixed ours.</p>
 <h3>Sounds</h3>
-<p>The code on GitHub has no sound files, because they come from the Angry Birds and Cozmo apps. Everything still works without them, just silently. To add your own, make a folder called <code>sounds</code> in the main <code>keepy-up</code> folder, next to <code>tracker</code>:</p>
+<p>The code on GitHub has no sound files, because they come from the Angry Birds and Cozmo apps. Everything still works without them, just silently. To add your own, make a folder called <code>sounds</code> in the main <code>keepy-uppy</code> folder, next to <code>tracker</code>:</p>
 <ul>
 <li><strong>Game sound effects</strong> (soccer, on the Mac's speakers): short, quiet <code>.wav</code> files in <code>sounds</code>, with these names: <code>count.wav</code> (a beep for each of 1, 2, 3), <code>start.wav</code>, <code>goal.wav</code>, <code>win.wav</code>, <code>near_miss.wav</code>, <code>out.wav</code>, <code>miss.wav</code> (a robot's missed push) and <code>stop.wav</code>. Any you leave out are skipped.</li>
 <li><strong>Cozmo's voice:</strong> PyCozmo plays Cozmo's animations without sound, so the games can play voice clips alongside. Put them in <code>sounds/cozmo</code>, named by kind, like <code>giggle_01.wav</code> or <code>vroom_01.wav</code>; the kinds are listed in <code>tracker/robots.py</code>. Use 22 kHz mono <code>.wav</code> files, which Cozmo's speaker plays.</li>
@@ -283,7 +262,10 @@ python3 robot_tests.py start          # say "start" or "let's play" to roll
 python3 robot_tests.py stop           # say "start", wait, then "stop"</code></pre>
 <p>In the voice and robot tests, the <kbd>Space</kbd> bar pauses, like the big pause button, and <kbd>Q</kbd> quits. Add <code>--no-cozmo</code>, <code>--no-mip</code> or <code>--no-robots</code> to leave a robot out.</p>
 
-<h2 id="keepy">10. Play keepy uppy</h2>
+<h2 id="soccer">10. Play Floor Air Soccer</h2>
+<p>Two people play Cozmo and MiP on the same arena. The people kneel behind their own goal line and tap the balloon with their hands. A friendly game screen starts everything: the camera, the scoreboard and the robots. The rules, how the robots play and how to start it are on the <a href="/">Floor Air Soccer</a> page.</p>
+
+<h2 id="keepy">11. Play Keepy Uppy</h2>
 <h3>How it plays</h3>
 <ul>
 <li>The children keep the balloon up in the air. The robots don't hit it: they follow it on the floor.</li>
@@ -303,16 +285,57 @@ python chase.py --only mip
 python chase.py</code></pre>
 <p>The top speed is 0.10 m/s; change it with <code>--max-speed</code>. <strong>Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in Terminal 2 to stop the robots.</strong></p>
 
-<h2 id="soccer">11. Play floor soccer</h2>
-<p>Two people play Cozmo and MiP, air-hockey style, on the same arena. The people kneel behind their own goal line and tap the balloon with their hands. A friendly game screen starts everything: the camera, the scoreboard and the robots. The rules, how the robots play and how to start it are on the <a href="/soccer/">Floor soccer</a> page.</p>
-
 <h2 id="safety">12. Safety</h2>
 <!-- SAFETY -->
 <h3>Known limits right now</h3>
 <ul>
-<li>Keepy uppy hasn't been played with the real robots yet, and it doesn't have the game screen, voice commands or sounds that floor soccer has.</li>
-<li>In keepy uppy, the robots don't drive to their blue rest squares by themselves yet.</li>
+<li>Keepy Uppy hasn't been played with the real robots yet, and it doesn't have the game screen, voice commands or sounds that Floor Air Soccer has.</li>
+<li>In Keepy Uppy, the robots don't drive to their blue rest squares by themselves yet.</li>
+<li>On 17 November the tracker didn't find Cozmo (MiP was found correctly). Re-test robot tracking before playing.</li>
+<li>The balloon's height reads too high when it rests on the floor (23–28 cm instead of about 15 cm). Its position on the floor is right.</li>
 </ul>
+
+<h3>If something goes wrong</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>What you see</th><th>Try this</th></tr></thead>
+<tbody>
+<tr><td>The picture shows the room from the laptop, not the ceiling</td><td>The webcam wasn't plugged in when the command started. Press Q, plug it in, and run the command again. If it's still wrong, use <code>--source 1</code>.</td></tr>
+<tr><td>A robot isn't found</td><td>Check it's inside the camera's view, its green patch and front piece are on top and not covered, and nothing else green or pink is lying in the arena. Then run <code>python tracker.py --once --no-window</code> to see what the tracker finds.</td></tr>
+<tr><td>Positions don't match the tape</td><td>Re-do step 5 (floor setup). If the camera height it prints doesn't match your tape measure, re-measure the arena and the lens height.</td></tr>
+<tr><td>MiP pushes weakly or falls over</td><td>Its battery is low. The game screen warns below 25%: charge it before playing.</td></tr>
+<tr><td>Cozmo connects but won't move</td><td>His software may be in recovery mode. Connect him once with the official Cozmo app on a phone or tablet, then try again (step 9).</td></tr>
+</tbody>
+</table></div>
+
+
+<section class="wip" aria-labelledby="progress">
+<h2 id="progress" class="wip-title">Project updates</h2>
+<p>How the original Keepy Uppy build is going. You don't need this to build your own.</p>
+<p class="small">Last updated 17 November 2026</p>
+<p class="news"><strong>Big news:</strong> on 13 November, Cozmo and MiP played a whole game of <a href="/">Floor Air Soccer</a> together for the first time, about five and a half minutes with goals both ways (games went to 5 goals then; now the first goal wins). Each robot also plays on its own.</p>
+<p><strong>17 November check:</strong> we re-did the floor setup. The new floor map is within about 1.5 cm of the old one, so the tape and camera haven't moved. In the same test the tracker found MiP in the right place, but didn't find Cozmo, and read the balloon resting on the floor as 23–28 cm up instead of about 15 cm. We're looking into both.</p>
+<h3>Done</h3>
+<ul class="done">
+<li>Arena taped for both games and checked on camera. The tracker's floor map fits the tape within about 5 cm (re-checked 17 November).</li>
+<li>Balloon tracking from the ceiling camera. Its height reads too high when it rests on the floor (see Known limits).</li>
+<li>Robot tracking with coloured tape on top: in our 8 November tests, Cozmo was found in 98% of camera frames and MiP in 100%. On 17 November the tracker didn't find Cozmo, so this needs re-testing.</li>
+<li>Floor Air Soccer with the real robots: Cozmo alone, MiP alone, and both together.</li>
+<li>A game screen, opened from a button on the Mac's desktop, with a live score and what each robot is doing.</li>
+<li>Voice commands: say "start" and "stop". The microphone listens offline for those two words only, and nothing is recorded.</li>
+<li>A start sequence before every game, game sound effects, and Cozmo's personality: his eyes, faces and arm lifts.</li>
+<li>Reliability: MiP's Bluetooth reconnects by itself if it drops, and the game sends Cozmo less Wi-Fi traffic.</li>
+</ul>
+<h3>Coming next</h3>
+<ol>
+<li>Finding out why the tracker missed Cozmo on 17 November, and fixing the balloon's height reading.</li>
+<li>A live soccer game with the newest changes.</li>
+<li>Checking MiP's sounds by ear.</li>
+<li>Keepy Uppy with the real robots.</li>
+<li>Full games with people playing.</li>
+</ol>
+<h3>Safety</h3>
+<p>People and children aren't tracked, so the robots don't slow down near them. A grown-up always watches, and speeds stay low.</p>
+</section>
 
 <h2 id="message">13. For programmers: the position stream</h2>
 <p><code>tracker.py</code> streams positions on <code>ws://localhost:8765</code>, about 15 times a second, so you can build your own game on top:</p>

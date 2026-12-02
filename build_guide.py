@@ -1,4 +1,4 @@
-"""Turn the exported Keepy Up guide (HTML) into a styled page for the Vercel site.
+"""Turn the exported Keepy Uppy guide (HTML) into a styled page for the Vercel site.
 
 Usage: python3 build_guide.py <exported-guide.html>
 Pictures must already be saved as vercel-site/guide/img/<widget-id>.png.
@@ -15,8 +15,8 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keepy Up Balloon Build Guide</title>
-<meta name="description" content="Step-by-step guide to building a screen-light, sensory-friendly keepy up game with a webcam, Cozmo, MiP and a projector.">
+<title>Keepy Uppy Balloon Build Guide</title>
+<meta name="description" content="Step-by-step guide to building a screen-light, sensory-friendly Keepy Uppy game with a webcam, Cozmo, MiP and a projector.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700&display=swap">
@@ -48,7 +48,7 @@ ul.contains-task-list, ul:has(input[type=checkbox]) { list-style:none; padding-l
 </head>
 <body>
 <div class="wrap">
-<nav><a href="/">Keepy Up in Motion (animations)</a><a href="#top">Top of the guide</a></nav>
+<nav><a href="/">Keepy Uppy in Motion (animations)</a><a href="#top">Top of the guide</a></nav>
 <main id="top">
 """
 

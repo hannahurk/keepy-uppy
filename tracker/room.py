@@ -1,5 +1,5 @@
 """
-Shared room and camera maths for the Keepy Up tracker.
+Shared room and camera maths for the Keepy Uppy tracker.
 
 Room coordinates are in metres, using the build guide's crosses:
   x = from tape cross 1 (back-left) toward cross 2 (back-right)
@@ -108,14 +108,14 @@ SOCCER_SPOT = 0.30   # side of each robot's soccer spot (matches the pink tape)
 
 
 def soccer_side(width, side):
-    """(x_low, x_high) of one team's half in floor soccer (where each team serves from).
+    """(x_low, x_high) of one team's half in Floor Air Soccer (where each team serves from).
     People stay behind their own goal line and reach in; robots stay on their side, up to
     halfway into the people's half."""
     return (0.0, width / 2) if side == "left" else (width / 2, width)
 
 
 def soccer_spots(width, depth, robots_defend="right", goal_width=GOAL_WIDTH, size=SOCCER_SPOT):
-    """{name: (x0, y0, x1, y1)}: where each robot waits in floor soccer.
+    """{name: (x0, y0, x1, y1)}: where each robot waits in Floor Air Soccer.
     The robots stand on either side of their goal, just in front of the goal
     line: Cozmo by the back post, MiP by the front post, with a gap between
     them in the middle of the goal. Both are inside the play area."""

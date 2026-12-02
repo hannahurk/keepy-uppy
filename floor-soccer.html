@@ -1,19 +1,41 @@
-<h1>Floor soccer</h1>
-<p class="lead">The second game on the Keepy Up arena: <strong>two people against Cozmo and MiP</strong>, played like air hockey. The two people kneel behind their own goal line and tap the balloon with their hands, while the robots push it with their bodies. Each team defends its own goal, and the ceiling camera spots goals and keeps the score.</p>
+<h1>Floor Air Soccer</h1>
+<p class="lead">The main Keepy Uppy game: <strong>two people against Cozmo and MiP</strong>. The two people kneel behind their own goal line and tap the balloon with their hands, while the robots push it with their bodies. Each team defends its own goal, and the ceiling camera spots goals and keeps the score.</p>
 <p class="lead"><strong>Before playing, read the <a href="#safety">safety rules</a>.</strong> The robots don't see people, so a grown-up always watches.</p>
 
+
 <div class="news-card" role="note">
-<p class="news-title">First full game with both robots</p>
-<p>On 13 November, Cozmo and MiP played a whole game of floor soccer together for the first time: about five and a half minutes, with goals both ways and the game sounds playing. Each robot also plays on its own.</p>
+<p class="news-title">Build your own</p>
+<p>You need a Mac, a Cozmo and a MiP robot (look for them second-hand), a USB webcam mounted above the arena, coloured floor tape and a balloon. You don't need to know how to code: <a href="/run/">Run it yourself</a> takes you from an empty floor to a working game, and the <a href="/guide/">build guide</a> lists what to buy.</p>
 </div>
 
+<section aria-labelledby="real">
+<h2 id="real">A real test game</h2>
+<p>A live test on 16 November 2026, recorded from the laptop's screen. The game screen is on the left, and the ceiling camera's view of the arena is behind it, where a young player taps the balloon against Cozmo and MiP. The people win 1&ndash;0.</p>
+<figure class="realvid">
+<video id="realvid" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" muted playsinline preload="metadata" poster="/video/poster.jpg" width="1280" height="760">
+<source src="/video/floor-air-soccer-test.mp4?v=2" type="video/mp4">
+Your browser can't play this video.
+</video>
+<figcaption class="anim-cap">The bar along the top shows the score and what the scoreboard said, taken from the game's own log, because the scoreboard isn't on screen the whole time. The game sounds come from the Angry Birds and Cozmo apps. Shared with the family's permission.</figcaption>
+</figure>
+<h3 id="simvideo">A short game as a video, with every sound</h3>
+<p>A made-up game drawn like the real game screen, at real speed. The first goal wins, as in the real game, so it lasts under 40 seconds, from "Get ready..." to the game closing. Along the way it plays every sound in the game.</p>
+<figure class="realvid">
+<video id="simvid" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false;" muted playsinline preload="metadata" poster="/video/sim-poster.jpg" width="1280" height="720">
+<source src="/video/floor-air-soccer-simulation.mp4?v=4" type="video/mp4">
+Your browser can't play this video.
+</video>
+<figcaption class="anim-cap">In order, you hear: a beep for each of 1, 2, 3; the start sound at START!; the background music; the missed-push sound when Cozmo pushes but the balloon barely moves (the music pauses for a moment); the "Out!" sound (the music waits until "Play!"); the "So close!" sound when the balloon just misses the robots' goal; the goal sound, then the win sound; and the stop sound as the game closes. The sound effects come from the Angry Birds app.</figcaption>
+</figure>
+</section>
+
 <section class="anim" aria-labelledby="watch">
-<h2 id="watch">Watch a game</h2>
-<p>A made-up game, seen from the ceiling camera, that follows the real rules. Press Play to watch the start countdown, serves, goals, "Out!" and "Stuck!", up to 5 goals.</p>
+<h2 id="watch">Watch an animated game</h2>
+<p>A made-up game, seen from the ceiling camera, that follows the real rules. Press Play to watch short games one after another. The first goal wins each game, and along the way you'll see the start countdown, serves, "Out!" and "Stuck!".</p>
 <div class="sb" aria-hidden="true"><span class="sb-team">People</span><b id="sbP">0</b><span class="sb-dash">–</span><b id="sbR">0</b><span class="sb-team">Robots</span></div>
 <p id="sbMsg" class="sb-msg" aria-hidden="true">Press Play</p>
 <figure class="svgfig wide anim-fig">
-<div class="hscroll"><svg id="pitch" viewBox="0 0 720 420" role="img" aria-label="Animated floor soccer game seen from above: two people kneel behind the left goal line and lean in to tap a yellow balloon toward the robots' goal on the right, while Cozmo guards the back strip and MiP the front strip.">
+<div class="hscroll"><svg id="pitch" viewBox="0 0 720 420" role="img" aria-label="Animated Floor Air Soccer game seen from above: two people kneel behind the left goal line and lean in to tap a yellow balloon toward the robots' goal on the right, while Cozmo guards the back strip and MiP the front strip.">
 <rect x="210" y="50" width="450" height="160" class="lane-c"/>
 <rect x="210" y="210" width="450" height="160" class="lane-m"/>
 <rect x="60" y="50" width="600" height="320" class="t-purple"/>
@@ -56,11 +78,10 @@ const kids=[{el:$('kid1'),arm:$('arm1'),hand:$('hand1'),y:D/2-0.3,lo:0.15,hi:D/2
             {el:$('kid2'),arm:$('arm2'),hand:$('hand2'),y:D/2+0.3,lo:D/2+0.02,hi:D-0.15,rest:D/2+0.3,hx:KX,hy:0,cd:0}];
 const bots={cozmo:{el:$('rC'),name:'Cozmo',lo:EDGE,hi:D/2-0.08,home:[2.838,0.603]},
             mip:{el:$('rM'),name:'MiP',lo:D/2+0.08,hi:D-EDGE,home:[2.838,1.023]}};
-const PLANS=[['people','robots','out','people','stuck','people','robots','out','people','robots','people'],
-             ['robots','people','stuck','people','robots','out','people','robots','people','people']];
+const PLANS=[['out','people'],['robots'],['stuck','people'],['out','robots'],['people']];   // the first goal wins each game
 let G,playing=false,last=0,gameNo=0;
 function reset(){G={pts:{people:0,robots:0},phase:'count',t:0,server:'people',b:{x:-9,y:D/2,vx:0,vy:0},outT:0,still:0,rest:0,
-  plan:PLANS[gameNo++%2].slice(),pushes:0,need:2,fin:false};
+  plan:PLANS[gameNo++%PLANS.length].slice(),pushes:0,need:2,fin:false};
  kids.forEach(k=>{k.y=k.rest;k.cd=0;});
  for(const n in bots){const r=bots[n];r.x=r.home[0];r.y=r.home[1];r.h=Math.PI;r.push=0;r.thru=false;}
  score();msg('Get ready...');big('');cap('Every game starts the same calm way: "Get ready...", then 1, 2, 3 (a beep each), then START!');draw();}
@@ -94,16 +115,17 @@ function stepBall(dt){const b=G.b,k=Math.exp(-0.5*dt);b.vx*=k;b.vy*=k;b.x+=b.vx*
  G.still=(b.vx===0&&b.vy===0)?G.still+dt:0;if(G.still>=10)return event('stuck');
  if(G.fin&&b.vx===0&&b.vy===0)G.fin=false;}
 function stepKids(dt){const b=G.b;
- kids.forEach((k,i)=>{k.cd-=dt;
+ const act=kids.reduce((a,c)=>hyp(b.x-KX,b.y-c.y)<hyp(b.x-KX,b.y-a.y)?c:a);   // only the kid the balloon is closest to reaches for it
+ kids.forEach((k,i)=>{k.cd-=dt;const me=k===act;
   let ty=k.rest;
-  if(G.phase==='play'||G.phase==='serve'){if(b.x<W/2&&b.y>=k.lo-0.25&&b.y<=k.hi+0.25)ty=b.y;}
+  if(me&&(G.phase==='play'||G.phase==='serve')){if(b.x<W/2&&b.y>=k.lo-0.25&&b.y<=k.hi+0.25)ty=b.y;}
   ty=clamp(ty,k.lo,k.hi);const dy=ty-k.y;k.y+=clamp(dy,-0.5*dt,0.5*dt);
   const sx=KX+0.06,dx=b.x-sx,dyb=b.y-k.y,d=hyp(dx,dyb);
-  let reach=0;if((G.phase==='play'||G.phase==='serve')&&b.x>-0.5&&d<ARM+RB+0.25)reach=Math.min(ARM,Math.max(0.12,d-RB*0.8));
+  let reach=0;if(me&&(G.phase==='play'||G.phase==='serve')&&b.x>-0.5&&d<ARM+RB+0.25)reach=Math.min(ARM,Math.max(0.12,d-RB*0.8));
   else reach=0.12;
   const ux=d?dx/d:1,uy=d?dyb/d:0;const want=[sx+ux*reach,k.y+uy*reach];
   k.hx+=(want[0]-k.hx)*Math.min(1,dt*8);k.hy+=(want[1]-k.hy)*Math.min(1,dt*8);
-  const canHit=G.phase==='play'&&!G.fin&&k.cd<=0&&d<=ARM+RB*0.9&&b.x<W/2;
+  const canHit=me&&G.phase==='play'&&!G.fin&&k.cd<=0&&d<=ARM+RB*0.9&&b.x<W/2;
   if(canHit){if(Math.random()<0.2){k.cd=1.4;cap('A person leans in, reaches for the balloon and misses.');}
    else{G.pushes++;const f=finisher('people');if(f){hit(b,f[0],f[1],f[2]);G.fin=true;}else hit(b,W,D/2+rnd(-0.45,0.45),rnd(1.4,1.8));k.cd=1.2;
     cap('A person leans over the goal line and taps the balloon toward the robots. Arms hit harder than the robots push.');}}});}
@@ -119,7 +141,7 @@ function stepBots(dt){const b=G.b;
   else if(G.phase==='play'){r.push=0;r.thru=false;if(r.x<W/2)tx=W/2+0.08;}   // waits; back over the centre line first
   tx=clamp(tx,REACH,W-EDGE);ty=clamp(ty,r.lo,r.hi);
   const dx=tx-r.x,dy=ty-r.y,d=hyp(dx,dy);
-  if(d>0.01){const s=Math.min(d,0.20*dt);r.x+=dx/d*s;r.y+=dy/d*s;face=Math.atan2(dy,dx);}
+  if(d>0.01){const s=Math.min(d,0.24*dt);r.x+=dx/d*s;r.y+=dy/d*s;face=Math.atan2(dy,dx);}
   if(face!==null){let dh=face-r.h;while(dh>Math.PI)dh-=2*Math.PI;while(dh<-Math.PI)dh+=2*Math.PI;r.h+=clamp(dh,-3*dt,3*dt);}
   if(r.push>0)r.push+=dt;
   if(r.push>4){r.push=0;r.thru=true;}
@@ -133,7 +155,7 @@ function tick(dt){G.t+=dt;
  if(G.phase==='count'){const seq=['Get ready...','1','2','3','START!'];const i=Math.min(4,Math.floor(G.t/1.2));msg(seq[i]);big(i>0?seq[i]:'');if(G.t>=6){big('');serve('people','START!');}}
  else if(G.phase==='serve'){G.rest+=dt;big('');if(G.rest>1.4&&$('sbMsg').textContent!=='Play!'){msg('Play!');cap('The balloon has sat on the floor for a second, so the scoreboard says "Play!".');}if(G.rest>1.9){G.phase='play';G.still=0;}}
  else if(G.phase==='event'){if(G.t>2.6){big('');
-   if(G.pts.people>=5||G.pts.robots>=5){G.phase='end';G.t=0;const w=G.pts.people>=5?'People win!':'Robots win!';big(w);msg(w);cap(w+' First team to 5 goals wins. A new game starts with the start sequence again.');}
+   if(G.pts.people>=1||G.pts.robots>=1){G.phase='end';G.t=0;const pw=G.pts.people>=1;big(pw?'People win!':'Robots win!');msg(pw?'The people win 1 – 0!':'The robots win 1 – 0!');cap('The first goal wins the game. Next, a new game starts with the start sequence again, as when you press N on the game screen.');}
    else serve(G.next,'');}}
  else if(G.phase==='end'){if(G.t>5)reset();}
  stepBall(dt);stepKids(dt);stepBots(dt);}
@@ -151,29 +173,10 @@ if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>
 })();
 </script>
 
-<section class="wip" aria-labelledby="sstatus">
-<h2 id="sstatus" class="wip-title">Progress</h2>
-<p class="small">Last updated 13 November 2026</p>
-<h3>Done</h3>
-<ul class="done">
-<li>Real games: MiP alone, Cozmo alone, and both robots together.</li>
-<li>The game screen, started from a button on the Mac's desktop.</li>
-<li>Voice commands "start" and "stop", a start sequence, and game sound effects.</li>
-<li>Cozmo's personality: his eyes, faces, arm lifts and quiet sounds.</li>
-<li>MiP's Bluetooth reconnects by itself if it drops.</li>
-</ul>
-<h3>Coming next</h3>
-<ol>
-<li>A live game with the newest changes: a robot whose strip doesn't have the balloon now waits where it is, and a goal only counts when the balloon rolls in from inside the arena.</li>
-<li>Checking MiP's sounds by ear.</li>
-<li>Full games with people playing.</li>
-</ol>
-<p><strong>Safety:</strong> people aren't tracked, so the robots don't slow down near them. A grown-up always watches, and speeds stay low.</p>
-</section>
 
 <figure class="svgfig wide">
 <div class="hscroll"><svg viewBox="0 0 720 430" role="img" aria-labelledby="pitchT pitchD">
-<title id="pitchT">The floor soccer pitch, seen from above</title>
+<title id="pitchT">The Floor Air Soccer pitch, seen from above</title>
 <desc id="pitchD">The arena seen from above. The two people kneel outside the arena, behind the people's goal line on the left end, and reach in with their hands and arms. The robots defend the goal on the right end. The arena is split the long way into two strips: Cozmo's strip at the back (top) and MiP's strip at the front (bottom). Each strip runs from the robots' goal across the centre line to the robots' reach line, halfway into the people's half. The robots never go past the reach line.</desc>
 <text x="360" y="28" class="lbl muted" text-anchor="middle">Back (top of the camera picture)</text>
 <rect x="210" y="50" width="450" height="160" class="lane-c"/>
@@ -220,7 +223,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>
 <li><strong>After a goal,</strong> the team that scored gets the balloon.</li>
 <li><strong>"Out!"</strong> is called once the balloon has been outside the arena for half a second. The team whose side it went out on gets the balloon.</li>
 <li><strong>"Stuck!"</strong> If the balloon doesn't move for 10 seconds, somewhere nobody can reach, the scoreboard says "Stuck!" and the team whose side it's on serves again.</li>
-<li><strong>First team to 5 goals wins.</strong></li>
+<li><strong>The first goal wins the game. Press <kbd>N</kbd> on the game screen for a new game.</strong></li>
 </ol>
 
 <h2 id="start">How a game starts</h2>
@@ -240,12 +243,13 @@ if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>
 <li><strong>Going for the balloon:</strong> when the balloon is in a robot's strip and within reach, that robot gets behind it and pushes it toward the people's goal. Either robot can score.</li>
 <li><strong>Waiting:</strong> during play, a robot that isn't going for the balloon waits where it is. If it's over the centre line, it first goes back just over it. The robots go back to their pink squares only at a serve, and face the people's goal there.</li>
 <li><strong>Knocking it free:</strong> if a robot can't get behind a balloon resting by the tape, it drives through it to knock it back into play.</li>
-<li><strong>Same speed:</strong> both robots have the same top speed, 0.20 m/s, which is Cozmo's fastest.</li>
+<li><strong>Same speed:</strong> both robots are set to the same top speed, 0.24 m/s (raised from 0.20 m/s on 16 November). Cozmo's listed top speed is 0.20 m/s, so he may not go any faster than that.</li>
 <li><strong>Keeping apart:</strong> neither robot enters the other's strip. When they're close (35 cm), the robot that isn't going for the balloon won't drive toward the other, and when they're very close (20 cm) neither does. In simulation they never got closer than 19 cm.</li>
 <li><strong>Staying inside the tape:</strong> the robots keep about 20 cm inside the purple border and slow down near it.</li>
 </ul>
 
 <h2 id="personality">Cozmo's and MiP's personalities</h2>
+<p>Separate from the game's sound design, the robots have small reactions of their own:</p>
 <ul>
 <li><strong>Cozmo's eyes</strong> blink as usual while he plays.</li>
 <li><strong>Cozmo's faces</strong> change at game moments: happy at "Play!" and a new game, surprised at "Out!", and sad when the people score.</li>
@@ -271,11 +275,11 @@ if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>
 <p class="small">Near misses and missed pushes sound at most once every 5 seconds. The sound files aren't in the code on GitHub, because they come from the Angry Birds app: add your own quiet clips (see <a href="/run/#robots">step 9 of Run it yourself</a>).</p>
 
 <h2 id="screen">The game screen</h2>
-<p>A button on the Mac's desktop, <strong>Keepy Up Soccer</strong>, opens one calm screen that runs the whole game:</p>
+<p>A button on the Mac's desktop, <strong>Floor Air Soccer</strong>, opens one calm screen that runs the whole game:</p>
 <ol>
 <li><strong>Choose the robots:</strong> <kbd>A</kbd> both, <kbd>C</kbd> Cozmo, <kbd>M</kbd> MiP. It remembers your last choice.</li>
 <li><strong>A checklist</strong> of what to do before playing. It checks the Mac is on Cozmo's Wi-Fi, and says when to move Cozmo from his charger into his pink square.</li>
-<li><strong>During the game:</strong> the score in big numbers, what each robot is doing, and MiP's battery, with a red warning under 25%.</li>
+<li><strong>During the game:</strong> the score in big numbers, what each robot is doing, and MiP's battery, with a red warning under 25%. Big moments show in words, such as "Play!", "Out!", "So close!", who scored, and "Stuck! Served again" when the balloon has sat still for 10 seconds where nobody can reach it. The scoreboard then says whose balloon it is.</li>
 <li><strong>At the end:</strong> a summary, and the choice to play again.</li>
 </ol>
 <div class="table-wrap"><table>
@@ -316,12 +320,12 @@ if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>
 <p>It starts the camera, the scoreboard and the robots for you. To try it with no robots moving, add <code>--dry-run</code>. To turn the microphone off, add <code>--no-voice</code>.</p>
 <details>
 <summary>Make a desktop button, like ours</summary>
-<p>On our Mac, a <strong>Keepy Up Soccer</strong> button on the desktop opens the game screen with a double-click. To make your own, save these lines in a plain text file on your desktop called <code>Keepy Up Soccer.command</code>, changing the first <code>cd</code> line if your code is somewhere else:</p>
+<p>A <strong>Floor Air Soccer</strong> button on the desktop opens the game screen with a double-click. To make your own, save these lines in a plain text file on your desktop called <code>Floor Air Soccer.command</code>, changing the first <code>cd</code> line if your code is somewhere else:</p>
 <pre><code>#!/bin/bash
-cd ~/keepy-up/tracker || exit 1
+cd ~/keepy-uppy/tracker || exit 1
 exec .venv/bin/python play_soccer.py "$@"</code></pre>
 <p>Then, in Terminal, make it runnable once:</p>
-<pre><code>chmod +x ~/Desktop/"Keepy Up Soccer.command"</code></pre>
+<pre><code>chmod +x ~/Desktop/"Floor Air Soccer.command"</code></pre>
 <p>The first time you double-click it, macOS may ask: right-click it, choose <strong>Open</strong>, then <strong>Open</strong> again.</p>
 </details>
 <p class="small">The game keeps a log of each game on the laptop, in the <code>logs</code> folder. Nothing is sent anywhere, and no pictures or sound are saved.</p>
@@ -332,8 +336,32 @@ exec .venv/bin/python play_soccer.py "$@"</code></pre>
 <p><strong>Terminal 2</strong>, the referee and scoreboard. The robots defend the right-hand goal:</p>
 <pre><code>python soccer.py</code></pre>
 <p><strong>Terminal 3</strong>, the robots. Start with a dry run, then the real robots:</p>
-<pre><code>python chase.py --game soccer --max-speed 0.20 --max-turn 180 --dry-run
-python chase.py --game soccer --max-speed 0.20 --max-turn 180</code></pre>
+<pre><code>python chase.py --game soccer --max-speed 0.24 --max-turn 216 --dry-run
+python chase.py --game soccer --max-speed 0.24 --max-turn 216</code></pre>
 <p>Scoreboard keys: <kbd>Space</kbd> pauses, <kbd>R</kbd> starts a new game, <kbd>K</kbd> serves again, and <kbd>Q</kbd> quits. <strong>Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in Terminal 3 to stop the robots.</strong></p>
 </details>
 <p>Before playing, go through the <a href="#safety">safety rules</a> above.</p>
+
+<section class="wip" aria-labelledby="sstatus">
+<h2 id="sstatus" class="wip-title">Project updates</h2>
+<p>How the original Keepy Uppy build is going. You don't need this to build your own.</p>
+<p><strong>First full game:</strong> On 13 November, Cozmo and MiP played a whole game of Floor Air Soccer together for the first time: about five and a half minutes, with goals both ways and the game sounds playing. Games went to 5 goals then; since 13 November the first goal wins. Each robot also plays on its own.</p>
+<p class="small">Last updated 17 November 2026</p>
+<p><strong>17 November check:</strong> the floor map still lines up with the tape. In the same test the tracker found MiP in the right place but didn't find Cozmo, so we're re-testing robot tracking before the next game.</p>
+<h3>Done</h3>
+<ul class="done">
+<li>Real games: MiP alone, Cozmo alone, and both robots together.</li>
+<li>The game screen, started from a button on the Mac's desktop.</li>
+<li>Voice commands "start" and "stop", a start sequence, and game sound effects.</li>
+<li>Cozmo's personality: his eyes, faces, arm lifts and quiet sounds.</li>
+<li>MiP's Bluetooth reconnects by itself if it drops.</li>
+</ul>
+<h3>Coming next</h3>
+<ol>
+<li>Finding out why the tracker missed Cozmo on 17 November.</li>
+<li>A live game with the newest rules: people kneeling behind their goal line, the 10-second "Stuck!" rule, and the robots waiting back over the centre line.</li>
+<li>Checking MiP's sounds by ear.</li>
+<li>Full games with people playing.</li>
+</ol>
+<p><strong>Safety:</strong> people aren't tracked, so the robots don't slow down near them. A grown-up always watches, and speeds stay low.</p>
+</section>

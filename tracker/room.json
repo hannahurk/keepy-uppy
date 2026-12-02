@@ -4,19 +4,19 @@
   "clicks": [
     [
       127,
-      51
+      54
     ],
     [
-      1801,
-      74
+      1800,
+      75
     ],
     [
       1790,
-      1014
+      1015
     ],
     [
-      140,
-      1006
+      131,
+      1010
     ]
   ],
   "camera": {
@@ -26,13 +26,13 @@
     ],
     "K": [
       [
-        1096.588487314862,
+        1098.6492198593226,
         0.0,
         960.0
       ],
       [
         0.0,
-        1096.588487314862,
+        1098.6492198593226,
         540.0
       ],
       [
@@ -49,14 +49,14 @@
       0.0
     ],
     "rvec": [
-      0.015797216935919872,
-      -0.013711588698612581,
-      0.006901861604606004
+      0.009246883621648596,
+      -0.01430252932280307,
+      0.006733308744757736
     ],
     "tvec": [
-      -1.4936905460388827,
-      -0.8249522848094385,
-      1.9469582094230984
+      -1.4976566458771023,
+      -0.8228014562496879,
+      1.9512629902377334
     ]
   },
   "robots": {
@@ -92,5 +92,20 @@
     ]
   },
   "measured": "Width 10'-0\" (corner 1-2), depth 5'-4\" (corner 1-4), tape-measured 8 Nov 2026. Camera lens 6'-6\" (1.98 m) above the floor; ceiling 6'-10.25\" (2.09 m). Both tape-measured.",
-  "balloon_size": 0.308
+  "balloon_size": 0.308,
+  "marker_hsv": {
+    "green": {
+      "lo": [
+        48,
+        30,
+        60
+      ],
+      "hi": [
+        92,
+        255,
+        255
+      ]
+    }
+  },
+  "marker_hsv_note": "24 Nov 2026: green saturation minimum lowered from 60 to 30. Cozmo's green patch reads pale (about 30-50) under the room lights. Tested on live frames: at 60 Cozmo was found in 2-3 of 10 frames, at 40 in 9-10, at 30 in 10 of 10, with MiP 10 of 10 and nothing else taken for a robot. Fresh matte green tape on Cozmo would be the lasting fix."
 }

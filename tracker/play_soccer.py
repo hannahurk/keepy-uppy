@@ -1,5 +1,5 @@
 """
-Keepy Up Soccer launcher: the friendly screen behind the Desktop button.
+Floor Air Soccer launcher: the friendly screen behind the Desktop button.
 
     .venv/bin/python play_soccer.py            # what the Desktop button runs
     .venv/bin/python play_soccer.py --dry-run  # pretend robots, for testing
@@ -15,7 +15,7 @@ the end screen; it also carries on after a pause) and "stop" to stop it. The
 laptop's microphone listens offline with Vosk, for those two words only;
 nothing is recorded or saved. "Stop" acts as soon as it's heard.
 
-Everything the programs print is saved in keepy-up/logs/, one set per game.
+Everything the programs print is saved in keepy-uppy/logs/, one set per game.
 """
 
 import argparse
@@ -36,7 +36,7 @@ import time
 import tty
 from pathlib import Path
 
-from room import play_on_mac
+from room import SOUNDS, play_on_mac
 
 HERE = Path(__file__).resolve().parent
 PY = sys.executable
@@ -51,8 +51,10 @@ CHOICES = {
     "c": ("Cozmo", ["cozmo"]),
     "m": ("MiP", ["mip"]),
 }
-# Both robots drive at the same top speed: 0.20 m/s, Cozmo's fastest (12 Nov; was 0.18).
-SPEED_ARGS = ["--max-speed", "0.20", "--max-turn", "180"]
+# Both robots drive at the same top speed: 0.24 m/s and turn at up to 216 deg/s.
+SPEED_ARGS = ["--max-speed", "0.24", "--max-turn", "216"]   # 16 Nov: 20% faster (was 0.20 m/s, 180 deg/s)
+MUSIC_VOLUME = 0.5               # 16 Nov: background music (afplay 0-1; was 0.2). At 0.5 it's about as loud as the game sounds
+MUSIC_MISS_PAUSE = 2.5           # s: the music pauses this long for a missed hit
 LOW_BATTERY = 25                 # %: below this, warn that MiP's battery is low (11 Nov: 11% made it weak)
 
 # ------------------------------------------------------------------ look
@@ -430,6 +432,73 @@ def why_it_stopped(st, robots):
 
 
 # ------------------------------------------------------------------ the launcher
+class Music:
+    """Background music (sounds/music_*.wav), played one clip after another on the Mac's
+    speakers, quietly. Paused by stopping the player process and resumed by continuing it."""
+
+    def __init__(self):
+        self.tracks = sorted(SOUNDS.glob("music_*.wav"))
+        self.proc = None
+        self.next_track = 0
+        self.on = False
+        self.holds = set()           # why it's paused: "play" (out, goal...), "miss", "user"
+        self.miss_until = 0
+
+    def _alive(self):
+        return self.proc is not None and self.proc.poll() is None
+
+    def _signal(self, sig):
+        if self._alive():
+            try:
+                self.proc.send_signal(sig)
+            except OSError:
+                pass
+
+    def _play_next(self):
+        if not self.tracks:
+            return
+        track = self.tracks[self.next_track % len(self.tracks)]
+        self.next_track += 1
+        self.proc = subprocess.Popen(["afplay", "-v", str(MUSIC_VOLUME), str(track)],
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def go(self):
+        """START!: begin the music, or carry on after a goal, out or new game."""
+        self.holds.discard("play")
+        if not self.on:
+            self.on = True
+            self._play_next()
+        self._update()
+
+    def hold(self, why):
+        self.holds.add(why)
+        self._update()
+
+    def release(self, why):
+        self.holds.discard(why)
+        self._update()
+
+    def missed(self):
+        self.miss_until = time.monotonic() + MUSIC_MISS_PAUSE
+        self.hold("miss")
+
+    def _update(self):
+        self._signal(signal.SIGSTOP if self.holds else signal.SIGCONT)
+
+    def tick(self):
+        """Call often: ends the short miss pause, and starts the next clip when one finishes."""
+        if "miss" in self.holds and time.monotonic() > self.miss_until:
+            self.release("miss")
+        if self.on and not self.holds and self.proc is not None and self.proc.poll() is not None:
+            self._play_next()
+
+    def stop(self):
+        self.on = False
+        if self._alive():
+            self._signal(signal.SIGCONT)
+            self.proc.terminate()
+
+
 class Launcher:
     def __init__(self, args):
         self.args = args
@@ -484,7 +553,7 @@ class Launcher:
                 return "q"
 
     def how_to_play(self):
-        """The floor soccer rules, in plain words (13 Nov). Returns "q" to close the game."""
+        """The Floor Air Soccer rules, in plain words (13 Nov). Returns "q" to close the game."""
         rules = [
             (f"{B}The game{RESET}", [
                 "Two people against Cozmo and MiP. People stay behind their own goal",
@@ -720,6 +789,7 @@ class Launcher:
         stop = False
         note = ""
         self.start_robots(robots, log, q)
+        music = Music()
 
         def hold(on):
             send(ROBOT_PORT, "pause" if on else "resume")
@@ -737,6 +807,8 @@ class Launcher:
                         continue
                     if source == "robots":
                         robot_line(st, line)
+                        if "missed the balloon" in line:
+                            music.missed()              # a short pause for a missed hit
                         if line.startswith("Listening to"):
                             st.listening = True
                         if line.startswith("Listening to") and st.paused:
@@ -746,6 +818,10 @@ class Launcher:
                             note = ""
                     else:
                         board_line(st, line)
+                        if any(w in line for w in ("Out on", "GOAL", "Stuck!", " win ", "New game")):
+                            music.hold("play")          # out, goal, stuck, win: music waits for Play!
+                        elif "Play!" in line and not st.waiting_start:
+                            music.go()
                         if "New game" in line:          # a new game (n): hold the robots for the
                             st.waiting_start = True     # start sequence again, and 0 - 0 on screen
                             send(ROBOT_PORT, "pause")
@@ -761,6 +837,8 @@ class Launcher:
                     self.count_in(st, choice)   # 1, 2, 3, START! Then the robots are off
                     st.waiting_start = False
                     hold(False)
+                    music.go()                  # background music starts (or carries on) at START!
+                music.tick()
                 self.game_screen(st, choice, note)
 
                 k = self.keys.get(0.25)
@@ -775,6 +853,7 @@ class Launcher:
                     send(BOARD_PORT, "new_game")     # the scoreboard resets; "New game" brings the start sequence
                 elif k == "p":
                     st.paused = not st.paused
+                    (music.hold if st.paused else music.release)("user")
                     send(ROBOT_PORT, "pause" if st.paused else "resume")
                     send(BOARD_PORT, "pause" if st.paused else "resume")
                 elif k == "q":
@@ -829,6 +908,7 @@ class Launcher:
                     self.start_robots(robots, log, q)
         except KeyboardInterrupt:
             play_on_mac("stop")      # Ctrl+C: the robot program got it too and is stopping its wheels
+        music.stop()
         st.board = "Stopping the robots..."
         self.game_screen(st, choice)
         self.stop_everything()
@@ -880,7 +960,7 @@ class Launcher:
         return wait_key(self.keys, set("\nrq"), tick=show)
 
     def run(self):
-        sys.stdout.write("\033]0;Keepy Up Soccer\007\033[8;32;72t")   # window title and size
+        sys.stdout.write("\033]0;Floor Air Soccer\007\033[8;32;72t")   # window title and size
         clear()
         if self.voice:
             self.voice.start()
@@ -912,7 +992,7 @@ class Launcher:
                 if k == "r":
                     choice = None
         clear()
-        print("  Thanks for playing Keepy Up Soccer!\n")
+        print("  Thanks for playing Floor Air Soccer!\n")
 
 
 def tip_for(name):
@@ -922,7 +1002,7 @@ def tip_for(name):
 
 
 def main():
-    p = argparse.ArgumentParser(description="Start Keepy Up Soccer with a friendly screen.")
+    p = argparse.ArgumentParser(description="Start Floor Air Soccer with a friendly screen.")
     p.add_argument("--dry-run", action="store_true", help="Pretend robots (for testing)")
     p.add_argument("--no-voice", action="store_true", help="Don't listen for 'start' and 'stop'")
     p.add_argument("--logdir", default=str(HERE.parent / "logs"), help="Where to save the game logs")
@@ -935,7 +1015,7 @@ def main():
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
-        print(f"\n  {YELLOW}{B}Keepy Up Soccer is already open in another window.{RESET}")
+        print(f"\n  {YELLOW}{B}Floor Air Soccer is already open in another window.{RESET}")
         print("  Please use that one (only one game can run at a time).\n")
         try:
             input("  Press Return to close this window. ")

@@ -1,5 +1,5 @@
 """
-Keepy Up: three start/stop tests for Cozmo and MiP.
+Keepy Uppy: three start/stop tests for Cozmo and MiP.
 
 In every test both robots do the same thing: roll around the floor in a
 random pattern (roll forward, turn left or right, now and then a spin
@@ -548,7 +548,7 @@ async def main(args):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Keepy Up start/stop tests")
+    parser = argparse.ArgumentParser(description="Keepy Uppy start/stop tests")
     parser.add_argument("test", choices=["clap", "start", "stop"], help="which test to run")
     parser.add_argument("--sensitivity", type=float, default=1.0,
                         help="clap test: above 1 hears quieter claps, below 1 ignores more noise")

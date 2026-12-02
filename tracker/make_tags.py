@@ -85,7 +85,7 @@ def make_pages(tags):
             f'viewBox="0 0 {page_w} {page_h}">',
             '<rect width="100%" height="100%" fill="white"/>',
             '<text x="15" y="14" font-size="5" font-family="Helvetica, Arial">'
-            "Keepy Up robot tags (tag36h11). Print landscape at 100% scale.</text>",
+            "Keepy Uppy robot tags (tag36h11). Print landscape at 100% scale.</text>",
             '<line x1="15" y1="22" x2="115" y2="22" stroke="black" stroke-width="0.6"/>',
             '<line x1="15" y1="19" x2="15" y2="25" stroke="black" stroke-width="0.6"/>',
             '<line x1="115" y1="19" x2="115" y2="25" stroke="black" stroke-width="0.6"/>',
@@ -128,7 +128,7 @@ def make_pdf(tags, path, copies=2, dpi=300):
     except OSError:
         font = small = ImageFont.load_default()
 
-    d.text((15 * mm, 10 * mm), "Keepy Up robot tags (tag36h11). Print at 100% / Actual size, "
+    d.text((15 * mm, 10 * mm), "Keepy Uppy robot tags (tag36h11). Print at 100% / Actual size, "
            "landscape. Cut on the dashed lines.", fill=0, font=font)
     y = 24 * mm
     d.line([(15 * mm, y), (115 * mm, y)], fill=0, width=int(0.6 * mm))
