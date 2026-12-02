@@ -388,6 +388,16 @@ SEO = {   # page file: (path, title, description)
 }
 
 
+CREDIT_NAME = "Hannah Urkowitz"
+CREDIT_URL = "https://www.designurk.com"
+FOOTER = ('<footer class="site-foot"><style>.site-foot{max-width:900px;margin:0 auto;box-sizing:border-box;'
+          'padding:20px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));'
+          'border-top:1px solid var(--line);color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px}'
+          '.site-foot a{color:inherit;text-underline-offset:3px}.site-foot a:hover{color:var(--ink)}</style>'
+          f'<span>Play Keepy Uppy, made by <a href="{CREDIT_URL}">{CREDIT_NAME}</a></span>'
+          '<a href="https://github.com/hannahurk/keepy-uppy">Code on GitHub</a></footer>\n')
+
+
 def add_seo() -> None:
     """Give every page its title and description, a canonical address and a link preview,
     and write robots.txt and sitemap.xml so search engines can find the pages."""
@@ -406,8 +416,11 @@ def add_seo() -> None:
                 f'<meta property="og:description" content="{html.escape(desc)}">\n'
                 f'<meta property="og:url" content="{url}">\n'
                 f'<meta property="og:image" content="{SITE_URL}/video/sim-poster.jpg">\n'
-                f'<meta name="twitter:card" content="summary_large_image">\n<!-- /SEO -->')
+                f'<meta name="twitter:card" content="summary_large_image">\n'
+                f'<meta name="author" content="{CREDIT_NAME}">\n<!-- /SEO -->')
         page = page.replace("</title>", "</title>" + tags, 1)
+        page = re.sub(r'<footer class="site-foot">.*?</footer>\n', "", page, flags=re.S)
+        page = page.replace("</body>", FOOTER + "</body>", 1)
         f.write_text(page)
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     urls = "".join(f"  <url><loc>{SITE_URL}{p}</loc></url>\n" for p, _, _ in SEO.values())
