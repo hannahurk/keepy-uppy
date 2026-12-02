@@ -46,7 +46,7 @@ def nav(current: str) -> str:
         cur = ' aria-current="page"' if key == current else ""
         return f'<a class="navbtn" href="{href}"{cur}>{label}</a>'
     return ('<header class="topbar"><div class="topbar-inner">'
-            '<a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Keepy Uppy</a>'
+            '<a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Play Keepy Uppy</a>'
             '<nav class="navbtns" aria-label="Site">'
             + btn("/", "Floor Air Soccer", "soccer") + btn("/run/", "Run it yourself", "run")
             + btn("/guide/", "Build guide", "guide") + btn("/keepy-uppy/", "Keepy Uppy", "home")
@@ -193,7 +193,7 @@ GUIDE_FOOT = """
 """
 
 
-TAGS_URL = "https://keepy-upy.vercel.app/guide/tags.pdf"
+TAGS_URL = "https://play-keepyuppy.vercel.app/guide/tags.pdf"
 TAGS_BLOCK = """
 <p class="download"><a class="dlbtn" href="tags.pdf" download="keepy-uppy-robot-tags.pdf">&darr; Download the robot tags (PDF, 1 page)</a></p>
 <figure><img src="img/tags-preview.png" alt="The printable tag sheet: two copies of tag 1 for Cozmo (4 cm) and two of tag 2 for MiP (5 cm), each with a FRONT arrow, a dashed cut line, and a 10 cm check line at the top." loading="lazy">
@@ -371,6 +371,51 @@ def build_page(key: str) -> None:
     (out / "index.html").write_text(page)
 
 
+# ---- search engines: one site name, page titles, link previews, sitemap ----
+SITE_URL = "https://play-keepyuppy.vercel.app"
+SITE_NAME = "Play Keepy Uppy"
+SEO = {   # page file: (path, title, description)
+    "index.html": ("/", "Floor Air Soccer with Cozmo and MiP | Play Keepy Uppy",
+                   "Floor Air Soccer: a calm, sensory-friendly balloon game where two people play against the toy robots Cozmo and MiP, with a ceiling camera keeping score. Watch it and build your own."),
+    "run/index.html": ("/run/", "Run It Yourself: Step-by-Step Setup | Play Keepy Uppy",
+                       "Set up the Keepy Uppy robot games from scratch on a Mac: webcam, taped arena, coloured robot markers, balloon tracking, Cozmo and MiP. No coding needed."),
+    "guide/index.html": ("/guide/", "Build Guide: What to Buy and How It Fits Together | Play Keepy Uppy",
+                         "What to buy and how to build Keepy Uppy, a sensory-friendly play room game with a balloon, a webcam and the toy robots Cozmo and MiP."),
+    "keepy-uppy/index.html": ("/keepy-uppy/", "Keepy Uppy Balloon Game with Robots | Play Keepy Uppy",
+                              "Keepy Uppy: children keep a balloon in the air while the toy robots Cozmo and MiP follow it on the floor. Animated previews of the planned game."),
+    "about/index.html": ("/about/", "About: A Sensory-Friendly Robot Game | Play Keepy Uppy",
+                         "About Keepy Uppy: a home-built, sensory-friendly play room game with Cozmo, MiP and a balloon. Quiet sounds, a calm start, slow robots and no flashing lights."),
+}
+
+
+def add_seo() -> None:
+    """Give every page its title and description, a canonical address and a link preview,
+    and write robots.txt and sitemap.xml so search engines can find the pages."""
+    for name, (path, title, desc) in SEO.items():
+        f = SITE / name
+        page = f.read_text()
+        page = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", page, count=1, flags=re.S)
+        page = re.sub(r'<meta name="description" content="[^"]*">', "", page)
+        page = re.sub(r"\n?<!-- SEO -->.*?<!-- /SEO -->", "", page, flags=re.S)
+        url = SITE_URL + path
+        tags = (f'\n<!-- SEO -->\n<meta name="description" content="{html.escape(desc)}">\n'
+                f'<link rel="canonical" href="{url}">\n'
+                f'<meta property="og:site_name" content="{SITE_NAME}">\n'
+                f'<meta property="og:type" content="website">\n'
+                f'<meta property="og:title" content="{html.escape(title)}">\n'
+                f'<meta property="og:description" content="{html.escape(desc)}">\n'
+                f'<meta property="og:url" content="{url}">\n'
+                f'<meta property="og:image" content="{SITE_URL}/video/sim-poster.jpg">\n'
+                f'<meta name="twitter:card" content="summary_large_image">\n<!-- /SEO -->')
+        page = page.replace("</title>", "</title>" + tags, 1)
+        f.write_text(page)
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    urls = "".join(f"  <url><loc>{SITE_URL}{p}</loc></url>\n" for p, _, _ in SEO.values())
+    (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + urls + "</urlset>\n")
+
+
 if __name__ == "__main__":
     for name in ICON_FILES:
         shutil.copy(ROOT / name, SITE / name)
@@ -378,4 +423,5 @@ if __name__ == "__main__":
     build_guide(sys.argv[1])
     for key in PAGES:
         build_page(key)
+    add_seo()
     print("Built the home page, guide, run and soccer pages in", SITE)
